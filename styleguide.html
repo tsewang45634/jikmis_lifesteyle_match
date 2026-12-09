@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeMatch Design System</title>
+<meta name="claude:search" content="Design system reference for a lifestyle property platform in a vintage modern luxury style: brand colour swatches with hex values and roles, type scale, buttons, inputs and search bar, badges and lifestyle chips, match score indicators, a property card, a data table and a mobile tab bar, all built from shared CSS tokens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* VOICE reference sheet: calm, exact, editorial
+   IDEA a brand book page: swatches like fabric samples, specimens, components on cream
+   PICTURE the palette as large swatch tiles at the top
+   COLOUR tokens.css only
+   TYPE Cormorant Garamond + DM Sans
+   LAYOUT cream nav; swatch grid; then sections of specimen | notes */
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,16px)}
+nav{background:var(--surface);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+nav .lm-logo{margin-right:auto}
+nav a.back{color:var(--text-2);text-decoration:none;font-size:15px}
+header{padding:56px 0 24px}
+header h1{font-size:var(--fs-h1);font-weight:500}
+header p{color:var(--text-2);margin-top:10px;max-width:44em}
+section{padding:36px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:var(--fs-h2);margin-bottom:6px}
+section>.wrap>p.n{color:var(--text-2);font-size:15px;margin-bottom:20px;max-width:46em}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sw div{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sw i{display:block;height:96px}
+.sw p{padding:10px 12px;font-size:13px;color:var(--text-2);line-height:1.4}
+.sw p b{display:block;color:var(--heading);font-size:15px}
+.type div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.type span{font-size:13px;color:var(--text-2)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--card);padding:4px 4px 4px 14px;max-width:520px}
+.search input{border:0;background:none;flex:1;min-height:44px;font-size:16px;outline:none}
+.search svg{width:18px;height:18px;color:var(--accent);flex:none}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--heading);max-width:360px}
+.pcard{max-width:360px;overflow:hidden}
+.pcard .lm-photo{aspect-ratio:4/3;border-radius:0}
+.pcard .b{padding:16px 18px 18px;display:grid;gap:8px}
+.pcard h3{font-size:24px}
+.pcard .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--text-2)}
+.pcard .price{color:var(--heading);font-weight:600}
+.pcard .on{position:absolute;top:12px;left:12px;background:var(--card);border-radius:var(--r-pill);padding:4px 10px 4px 4px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--heading);box-shadow:var(--shadow-1)}
+.pcard .on .lm-score{width:34px;height:34px}.pcard .on .lm-score b{font-size:15px}
+.scores{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.meter{display:grid;grid-template-columns:120px minmax(0,1fr) 36px;gap:10px;align-items:center;font-size:14px;max-width:420px;margin:6px 0}
+.meter i{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--primary)}
+.meter span:last-child{text-align:right;font-weight:600;color:var(--heading)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:500;color:var(--text-2);font-size:13px;background:var(--surface)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);max-width:380px;padding:6px}
+.tabbar a{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--text-2);text-decoration:none;padding:8px 0;border-radius:var(--r-md)}
+.tabbar a svg{width:22px;height:22px}
+.tabbar a.on{color:var(--primary);background:var(--primary-tint);font-weight:600}
+.spec{font-size:13px;color:var(--text-2);margin-top:10px}
+code{font-size:13px;background:var(--surface-2);padding:1px 6px;border-radius:4px}
+@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}.type div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="lm-logo" href="index.html"><span class="mark">J</span>Jikmis <em>LifeMatch</em></a><a class="back" href="index.html">← Back to site</a></div></nav>
+<header><div class="wrap"><p class="lm-kicker">Design system</p><h1>Vintage Modern Luxury</h1><p>Heritage Green, Antique Ivory, Espresso Brown and Muted Bronze, used the same way across the website, all five role dashboards and the future iOS and Android apps. Every value below lives in <code>tokens.css</code>.</p></div></header>
+
+<section><div class="wrap"><h2>Colour</h2><p class="n">The seven official colours, plus three derived tones that keep small text readable. Derived tones darken a brand hue only. They never add a new one.</p>
+<div class="sw" id="sw"></div></div></section>
+
+<section><div class="wrap"><h2>Typography</h2><p class="n">Cormorant Garamond for headings and figures, DM Sans for reading, buttons and navigation. Mukta covers Nepali script.</p>
+<div class="type">
+<div><span>Display · 76</span><p class="lm-display" style="font-size:clamp(40px,6vw,76px);font-weight:500">A place for you</p></div>
+<div><span>H1 · 48</span><h1 style="font-size:var(--fs-h1);font-weight:500">Find your match</h1></div>
+<div><span>H2 · 32</span><h2 style="font-size:var(--fs-h2)">Monthly cost and time</h2></div>
+<div><span>H3 · 21</span><h3 style="font-size:var(--fs-h3)">Room 2, Patan</h3></div>
+<div><span>Kicker · italic 20</span><p class="lm-kicker" style="margin:0">Lifestyle-first living</p></div>
+<div><span>Body · DM Sans 16</span><p>Every listing fact is marked verified, estimated or unknown, so you always know what has been checked.</p></div>
+<div><span>Small · 14</span><p style="font-size:14px;color:var(--text-2)">Free from 1 January · 15 min to campus</p></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>Buttons</h2><p class="n">Primary is Heritage Green and appears once per view. Secondary is an outline in Warm Taupe. Ghost is for inline actions. Radius 10, height 46.</p>
+<div class="row"><button class="lm-btn lm-btn--primary">Explore LifeMatch</button><button class="lm-btn lm-btn--secondary">Schedule visit</button><button class="lm-btn lm-btn--ghost">Add to compare →</button><button class="lm-btn lm-btn--primary" disabled style="opacity:.45;cursor:not-allowed">Disabled</button></div></div></section>
+
+<section><div class="wrap"><h2>Inputs, search and filters</h2><p class="n">Inputs use a Warm Taupe border that turns Heritage Green with a soft ring on focus. Selected filters become sage lifestyle chips.</p>
+<div class="g2"><div style="display:grid;gap:16px">
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Where do you work or study?" aria-label="Search"><button class="lm-btn lm-btn--primary">Search</button></div>
+<label class="f">Comfortable rent (NPR / month)<input class="lm-input" value="20,000"></label></div>
+<div><p style="font-size:14px;font-weight:500;color:var(--heading);margin-bottom:8px">Lifestyle filters</p><div class="row" style="gap:8px"><span class="lm-chip">Quiet &amp; calm</span><span class="lm-chip">Gym nearby</span><span class="lm-chip">Work from home</span><span class="lm-chip">Greenery</span><span class="lm-chip">Bus stop</span></div></div></div></div></section>
+
+<section><div class="wrap"><h2>Trust badges and match score</h2><p class="n">Badges are outlined, never filled, so they stay quiet. The score ring is the one place a number is set large in the display serif.</p>
+<div class="g2"><div><div class="row"><span class="lm-badge lm-badge--verified">Verified</span><span class="lm-badge lm-badge--estimated">Estimated</span><span class="lm-badge lm-badge--unknown">Unknown</span></div>
+<div class="scores" style="margin-top:20px"><div class="lm-score" style="--s:88;width:88px;height:88px"><b style="font-size:34px">88</b></div><div class="lm-score" style="--s:64"><b>64</b></div><div class="lm-score" style="--s:51;width:44px;height:44px"><b style="font-size:17px">51</b></div></div></div>
+<div><div class="meter"><span>Commute</span><i><b style="width:100%"></b></i><span>100</span></div><div class="meter"><span>Budget fit</span><i><b style="width:72%"></b></i><span>72</span></div><div class="meter"><span>Gym nearby</span><i><b style="width:95%"></b></i><span>95</span></div><p style="color:var(--primary);font-size:14px;margin-top:8px">✓ Bus stop 200 m</p><p style="color:var(--neg);font-size:14px">✕ NPR 4,000 over target rent</p></div></div></div></section>
+
+<section><div class="wrap"><h2>Property card</h2><p class="n">Photography leads, framed with radius 14. The match score sits on the photo and lifestyle chips sit below the title.</p>
+<div class="g2"><article class="lm-card pcard"><div class="lm-photo"><svg viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="420" height="260" fill="#EADCC6"/><rect x="230" y="30" width="130" height="120" fill="#F3E9D8"/><rect x="238" y="38" width="114" height="104" fill="#EEF0E8"/><path d="M238 118 L270 96 L292 108 L322 86 L352 104 V142 H238Z" fill="#899681"/><path d="M230 150 L360 150 L290 260 L120 260Z" fill="#FFF4DF" opacity=".45"/><rect y="190" width="420" height="70" fill="#7E5639"/><ellipse cx="160" cy="232" rx="120" ry="14" fill="#C6B9A5" opacity=".8"/><rect x="50" y="138" width="190" height="56" rx="14" fill="#CDBB9C"/><rect x="42" y="158" width="206" height="40" rx="12" fill="#EDE2D0"/><rect x="66" y="144" width="54" height="34" rx="9" fill="#263D32" opacity=".9"/><rect x="300" y="168" width="34" height="30" rx="4" fill="#B9774B"/><path d="M317 168 C292 140 298 112 314 98 C318 126 322 148 317 168Z M317 168 C338 136 350 118 360 108 C354 140 338 158 317 168Z" fill="#4F6B4A"/></svg><span class="on"><span class="lm-score" style="--s:88"><b>88</b></span>Lifestyle match</span></div>
+<div class="b"><h3>Room 2, Patan</h3><div class="meta"><span>Jikmis branch · free from 1 Jan</span><span class="price">NPR 22,000/mo</span></div><div class="row" style="gap:6px"><span class="lm-chip">Quiet</span><span class="lm-chip">15 min to campus</span><span class="lm-chip">Gym 300 m</span></div></div></article>
+<div><h3 style="font-size:var(--fs-h3);margin-bottom:8px">Mobile navigation</h3><nav class="tabbar" aria-label="Example mobile tabs" style="background:var(--surface);border:1px solid var(--line)"><a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/></svg>Discover</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg>Compare</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4z"/></svg>Messages</a><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profile</a></nav>
+<p class="spec">Same four destinations become the bottom tab bar in the iOS and Android apps.</p></div></div></div></section>
+
+<section><div class="wrap"><h2>Tables</h2><p class="n">Cream header row, hairline rules and numbers aligned right. Status uses the same badges as listings.</p>
+<div class="scroll"><table><thead><tr><th>Branch</th><th class="n">Occupancy</th><th class="n">Revenue</th><th class="n">Avg match</th><th>Status</th></tr></thead><tbody>
+<tr><td>Boudha</td><td class="n">78%</td><td class="n">NPR 412k</td><td class="n">81%</td><td><span class="lm-badge lm-badge--verified">On track</span></td></tr>
+<tr><td>Thamel</td><td class="n">86%</td><td class="n">NPR 538k</td><td class="n">76%</td><td><span class="lm-badge lm-badge--verified">On track</span></td></tr>
+<tr><td>Patan</td><td class="n">83%</td><td class="n">NPR 467k</td><td class="n">82%</td><td><span class="lm-badge lm-badge--estimated">Review prices</span></td></tr>
+</tbody></table></div><p class="spec">Sample values.</p></div></section>
+
+<section><div class="wrap"><h2>Shape, space and motion</h2><p class="n">Radius 6 for small items, 10 for controls and 14 for cards and photos. Spacing runs 4, 8, 12, 16, 24, 32, 48, 64 and 96. Shadows are soft and warm. Motion lasts 0.25 s on hover and focus only, and switches off under reduced motion.</p></div></section>
+
+<script>
+{
+const C=[['Heritage Green','#263D32','Primary buttons, nav, active states'],['Antique Ivory','#F4EBDD','Page background'],['Espresso Brown','#382C25','Headings'],['Muted Bronze','#B08D57','Icons, small highlights'],['Warm Taupe','#C6B9A5','Borders, dividers'],['Soft Sage','#899681','Lifestyle categories'],['Soft Cream','#FBF8F1','Cards, nav on light pages'],['Taupe Ink','#6F6352','Secondary text (derived)'],['Bronze Ink','#7E6236','Bronze small text (derived)'],['Clay','#9C5440','Downsides (derived)']];
+document.getElementById('sw').innerHTML=C.map(([n,h,r])=>`<div><i style="background:${h}"></i><p><b>${n}</b>${h}<br>${r}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

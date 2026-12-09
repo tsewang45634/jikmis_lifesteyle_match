@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jikmis LifeMatch Prototype</title>
+<meta name="claude:search" content="A clickable UI prototype for a lifestyle-first home and stay platform, in English or Nepali. Sign in, then switch between seeker, owner, operator, staff and admin views: rank listings by an explainable match score on a valley map, book and pay in steps, compare total cost and commute time, chat with an assistant, handle matched leads, track branch occupancy, tick off cleaning tasks and verify listing facts. Green and white with a stylised map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product: a shipped app, calm and trustworthy
+   IDEA a property app whose every listing carries a match score that explains itself
+   PICTURE stylised Kathmandu valley map with scored pins on top; score rings and breakdown bars
+   COLOUR white ground, green for match and actions, blue verified, amber estimated, grey unknown, crimson for downsides
+   TYPE Mukta 800 display + Mukta text (covers Devanagari for Nepali)
+   LAYOUT top bar with role + language switch; discover = map band + top pick, then sliders | big result cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#141a17,#ecf1ee);--mut:light-dark(#59635e,#a0aba5);
+--sur:light-dark(#f3f6f4,#18201c);--sur2:light-dark(#e7ece9,#222c27);--line:light-dark(#dce3df,#2b3631);
+--acc:light-dark(#15803d,#4ade80);--onacc:light-dark(#ffffff,#06210f);--accbg:light-dark(#e3f4e8,#12301d);
+--bad:light-dark(#c8102e,#ff6b7a);--blue:light-dark(#0b3d91,#86a8ff);--bluebg:light-dark(#e6edfa,#18233d);
+--amb:light-dark(#9a6200,#f0b44c);--ambbg:light-dark(#fdf1dc,#33280f);
+--land:light-dark(#f1f3ea,#18201c);--road:light-dark(#d6d2c2,#36403a);--river:light-dark(#a9cde6,#24435a);--hill:light-dark(#dfe8d6,#1f2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+h2{font-size:22px;font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(3vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;margin-right:auto}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-style:normal;font-size:15px}
+.logo span{color:var(--acc)}
+.roles{display:flex;gap:4px;background:var(--sur);padding:4px;border-radius:12px;flex-wrap:wrap}
+.roles button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:600;min-height:40px;color:var(--mut)}
+.roles button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 12px;min-height:40px;font-weight:600;color:var(--mut)}
+.lang button.on{background:var(--ink);color:var(--bg)}
+.me{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:800}
+.tabs{display:flex;gap:4px;padding:0 max(3vw,16px);overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;padding:10px 12px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+main{padding:24px max(3vw,16px) 64px;max-width:1320px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sub{color:var(--mut);margin-top:6px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel{background:var(--sur);border-radius:16px;padding:20px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 16px;font-weight:600;min-height:44px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.b{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b1020)}
+.btn.w{width:100%}
+.btn:hover{filter:brightness(.96)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sur2);border:0;border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap;min-height:32px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.v{color:var(--blue);background:var(--bluebg)}.e{color:var(--amb);background:var(--ambbg)}.u{color:var(--mut);background:var(--sur2)}.ok{color:var(--acc);background:var(--accbg)}
+.mapband{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.fig{position:relative;min-height:340px;border-radius:16px;overflow:hidden;background:var(--land);border:1px solid var(--line)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 12px Mukta,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
+.fig .leg{position:absolute;right:12px;top:10px;background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--mut)}
+.pin{cursor:pointer}
+.pick{display:flex;flex-direction:column;gap:14px;background:var(--accbg);border-radius:16px;padding:22px}
+.pick .lbl{color:var(--acc);font-weight:700}
+.pick .row.end{margin-top:auto}
+.disc{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+.sl{margin:14px 0}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.sl label b{color:var(--mut);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
+.toggle input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.list{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:20px;width:100%}
+.item:hover,.item.hl{border-color:var(--acc)}
+.thumb{width:110px;height:84px;border-radius:12px;overflow:hidden}
+.thumb svg{width:100%;height:100%;display:block}
+.ring{position:relative;width:64px;height:64px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:800}
+.ring.md{width:84px;height:84px}.ring.md b{font-size:26px}
+.ring.big{width:120px;height:120px}.ring.big b{font-size:36px}
+.item h3{font-size:20px}
+.item h3 span{color:var(--mut);font-weight:500;font-size:16px}
+.meta{color:var(--mut);font-size:15px;margin:3px 0 8px}
+.price{font-weight:700;white-space:nowrap;color:var(--ink)}
+.why{font-size:15px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.pro{color:var(--acc)}.con{color:var(--bad)}.unk{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.det{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.photo{height:200px;border-radius:16px;margin-bottom:18px;overflow:hidden}
+.photo svg{width:100%;height:100%;display:block}
+.crit{display:grid;grid-template-columns:140px minmax(0,1fr) 44px auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.track{height:10px;background:var(--sur2);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.facts{display:grid;gap:0 18px}
+.fact{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts.two{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600;font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.win{background:var(--accbg);color:var(--acc);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--sur);border-radius:16px;padding:16px}
+.kpi b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1}
+.kpi span{color:var(--mut);font-size:14px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.hbar{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.chat{display:grid;gap:12px;max-width:760px}
+.msg{padding:12px 16px;border-radius:16px;max-width:85%}
+.msg.mine{background:var(--acc);color:var(--onacc);justify-self:end;border-bottom-right-radius:4px}
+.msg.ai{background:var(--sur);border-bottom-left-radius:4px}
+.msg ol{margin:8px 0;padding-left:20px}
+.tool{font-size:13px;color:var(--mut);font-family:ui-monospace,monospace}
+.composer{display:flex;gap:10px;margin-top:16px;max-width:760px}
+.composer input,.field input,.field select{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:46px;font-size:16px;width:100%}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field>span{font-weight:600;font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.form{max-width:640px}
+.task{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer}
+.task input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.task.done h3{text-decoration:line-through;color:var(--mut)}
+.task .tag{margin-left:auto}
+.lead{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.login{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.login .art{background:var(--acc);color:var(--onacc);padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:24px}
+.login .art h1{font-size:clamp(34px,4.6vw,52px);max-width:14ch}
+.login .art p{font-size:18px;max-width:40ch;opacity:.92}
+.login .mini{flex:1;min-height:260px;border-radius:18px;overflow:hidden;position:relative;background:var(--land)}
+.login .mini svg{position:absolute;inset:0;width:100%;height:100%}
+.login .mini text{font:600 12px Mukta,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
+.login .formside{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.rolepick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:18px}
+.rolepick button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;min-height:56px}
+.rolepick button b{display:block}
+.rolepick button span{font-size:13px;color:var(--mut)}
+.rolepick button.on{border-color:var(--acc);background:var(--accbg)}
+.back{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{color:var(--ink)}
+.rolechip{background:var(--accbg);color:var(--acc);font-weight:700;border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.rolegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
+.rolegrid div{background:color-mix(in srgb,var(--onacc) 14%,transparent);border-radius:14px;padding:14px}
+.rolegrid b{display:block;font-size:17px}.rolegrid span{font-size:14px;opacity:.9}
+.demo{margin-top:16px;padding:12px;border:1px dashed var(--line);border-radius:12px}
+.demo .chip{cursor:pointer;font-size:13px}
+.jprog{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:8px}
+.jprog li{display:flex;align-items:center;gap:12px;font-weight:600;opacity:.65}
+.jprog li span{width:32px;height:32px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:14px;flex:none}
+.jprog li.on,.jprog li.done{opacity:1}
+.jprog li.on span{background:var(--onacc);color:var(--acc);border-color:var(--onacc)}
+.checks p{opacity:0;animation:chk .4s forwards;font-size:18px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--acc)}
+@keyframes chk{to{opacity:1}}
+.formside a{color:var(--acc)}
+.ov{position:fixed;inset:0;background:#0008;z-index:40;display:grid;place-items:center;padding:16px}
+.modal{background:var(--bg);border-radius:18px;width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:24px}
+.steps{display:flex;gap:8px;margin:14px 0 20px}
+.steps span{flex:1;height:6px;border-radius:99px;background:var(--sur2)}
+.steps span.on{background:var(--acc)}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.pay button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left;min-height:64px}
+.pay button b{display:block}
+.pay button span{font-size:13px;color:var(--mut)}
+.pay button.on{border-color:var(--acc);background:var(--accbg)}
+.done{display:grid;place-items:center;text-align:center;gap:10px;padding:10px 0}
+.tick{width:72px;height:72px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:38px;font-weight:800}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:60;max-width:calc(100% - 32px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.sample{font-size:13px;color:var(--mut)}
+@media(max-width:1000px){.mapband{grid-template-columns:minmax(0,1fr)}.disc{grid-template-columns:minmax(0,1fr)}.sls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 20px}.sl{margin:8px 0}}
+@media(max-width:760px){.det,.g2,.login{grid-template-columns:minmax(0,1fr)}.login .mini{min-height:200px}.item{grid-template-columns:76px minmax(0,1fr);padding:16px}.item .thumb{display:none}.ring.md{width:76px;height:76px}.crit{grid-template-columns:110px minmax(0,1fr) 36px}.crit .badge{grid-column:2/-1;justify-self:start}.hero{grid-template-columns:minmax(0,1fr)}.roles{width:100%}.roles button{flex:1;padding:8px 6px}.me span{display:none}.fig{min-height:280px}.pay{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.checks p{opacity:1;animation:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="modal"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const npr=n=>'NPR '+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+seeker:['Seeker','खोजकर्ता'],owner:['Owner','घरधनी'],operator:['Operator','सञ्चालक'],staff:['Staff','कर्मचारी'],admin:['Admin','प्रशासक'],
+discover:['Discover','खोज्नुहोस्'],detail:['Listing','विवरण'],compare:['Compare','तुलना'],assistant:['Assistant','सहायक'],profile:['My profile','मेरो प्रोफाइल'],
+leads:['Matched leads','मिलेका सोधपुछ'],listings:['My listings','मेरा सूचीहरू'],income:['Income','आम्दानी'],dash:['Dashboard','ड्यासबोर्ड'],bookings:['Bookings','बुकिङहरू'],
+tasks:['Today','आज'],report:['Report issue','समस्या रिपोर्ट'],verify:['Verification','प्रमाणीकरण'],
+hDiscover:['Homes ranked for how you live','तपाईंको जीवनशैली अनुसार मिलाइएका घरहरू'],editProfile:['Edit profile','प्रोफाइल सम्पादन'],
+bestPick:['Best match for you','तपाईंका लागि उत्तम मेल'],open:['Open','खोल्नुहोस्'],bookPay:['Book & pay','बुक गरी भुक्तानी'],
+matters:['What matters most','तपाईंलाई के बढी महत्त्वपूर्ण छ'],slideNote:['Scores update as you move a slider.','स्लाइडर सार्दा स्कोर तुरुन्तै बदलिन्छ।'],
+budget:['Budget','बजेट'],commute:['Commute','यात्रा समय'],transport:['Transport','यातायात'],gym:['Gym nearby','नजिकै जिम'],shops:['Shops','पसल'],
+scen:['What if I take a job in Baneshwor?','बानेश्वरमा जागिर पाएँ भने?'],
+hardNote:['Hard limits first: budget ceiling, dates, property type. Paid promotion never changes the score.','पहिले कडा सीमा: अधिकतम बजेट, मिति, घरको प्रकार। पैसा तिरेर गरिएको प्रचारले स्कोर बदल्दैन।'],
+results:['Results','नतिजा'],
+visit:['Schedule visit','भ्रमण तय गर्नुहोस्'],inquiry:['Send inquiry','सोधपुछ पठाउनुहोस्'],addCmp:['Add to compare','तुलनामा थप्नुहोस्'],back:['← Results','← नतिजा'],
+why:['Why','किन'],cost:['Monthly cost & time','मासिक खर्च र समय'],facts:['Listing facts','विवरणका तथ्यहरू'],
+v:['Verified','प्रमाणित'],e:['Estimated','अनुमानित'],u:['Unknown','अज्ञात'],
+hCompare:['Cheaper isn’t always better value','सस्तो सधैं राम्रो हुँदैन'],subCompare:['Side by side on your priorities, money and time.','तपाईंको प्राथमिकता, पैसा र समयमा आमने-सामने।'],
+hAsk:['Ask in plain words','सजिलो भाषामा सोध्नुहोस्'],send:['Send','पठाउनुहोस्'],
+hProfile:['Your lifestyle profile','तपाईंको जीवनशैली प्रोफाइल'],save:['Save and see matches','सेभ गरी मेल हेर्नुहोस्'],
+hLeads:['Matched leads','मिलेका सोधपुछहरू'],accept:['Accept visit','भ्रमण स्वीकार'],message:['Message','सन्देश'],decline:['Decline','अस्वीकार'],
+hListings:['My listings','मेरा सूचीहरू'],newListing:['+ New listing','+ नयाँ सूची'],hIncome:['Income','आम्दानी'],
+hDash:['All branches, one view','सबै शाखा, एकै ठाउँमा'],occ:['Occupancy','भराइ दर'],openTasks:['Open tasks','बाँकी काम'],avgMatch:['Avg. match of guests','पाहुनाको औसत मेल'],branches:['Branches','शाखाहरू'],
+hBookings:['Bookings','बुकिङहरू'],hTasks:['Today at Thamel','आज ठमेलमा'],hReport:['Report an issue','समस्या रिपोर्ट गर्नुहोस्'],sendReport:['Send report','रिपोर्ट पठाउनुहोस्'],
+hVerify:['Verification queue','प्रमाणीकरण सूची'],markV:['Mark verified','प्रमाणित गर्नुहोस्'],flag:['Flag missing details','अपुग विवरण जनाउनुहोस्'],
+signout:['Sign out','साइन आउट'],welcome:['Find a home that fits your life','तपाईंको जीवनसँग मिल्ने घर खोज्नुहोस्'],
+welcomeSub:['Homes and stays in Boudha, Thamel, Patan and beyond, scored on your commute, budget and daily life.','बौद्ध, ठमेल, पाटन र अन्य ठाउँका घर तथा बसाइ, तपाईंको यात्रा, बजेट र दैनिक जीवनअनुसार स्कोर गरिएका।'],
+signin:['Sign in','साइन इन'],signinSub:['Use your phone number or email. We’ll send a one-time code.','फोन नम्बर वा इमेल प्रयोग गर्नुहोस्। हामी एक पटकको कोड पठाउनेछौं।'],
+phone:['Phone or email','फोन वा इमेल'],sendCode:['Send code','कोड पठाउनुहोस्'],code:['6-digit code','६ अंकको कोड'],
+continueAs:['Continue as','यस रूपमा जारी राख्नुहोस्'],cont:['Continue','जारी राख्नुहोस्'],google:['Continue with Google','Google बाट जारी राख्नुहोस्'],or:['or','वा'],
+terms:['By continuing you agree to the terms and privacy policy. Location is used only for matching, with your consent.','जारी राख्दा तपाईं सर्त र गोपनीयता नीतिमा सहमत हुनुहुन्छ। स्थान तपाईंको सहमतिमा मेल मिलाउन मात्र प्रयोग हुन्छ।'],
+codeSent:['Code sent — enter any 6 digits in this prototype','कोड पठाइयो — यो नमुनामा जुनसुकै ६ अंक हाल्नुहोस्'],
+bkTitle:['Book','बुक गर्नुहोस्'],bkStay:['Stay','बसाइ'],bkPay:['Payment','भुक्तानी'],bkDone:['Done','सम्पन्न'],
+monthly:['Monthly','मासिक'],nightly:['Nightly','रात्रिकालीन'],moveIn:['Move-in date','सर्ने मिति'],months:['Months','महिना'],checkIn:['Check-in date','चेक-इन मिति'],nights:['Nights','रात'],
+next:['Continue to payment','भुक्तानीमा जानुहोस्'],backBtn:['Back','पछाडि'],pay:['Pay','तिर्नुहोस्'],close:['Close','बन्द गर्नुहोस्'],
+confirmed:['Booking confirmed','बुकिङ पक्का भयो'],method:['Payment method','भुक्तानी विधि'],
+nepNote:['Nepali covers menus, headings and buttons. Draft translation — please check.','नेपाली अनुवाद मेनु, शीर्षक र बटनमा मात्र छ। मस्यौदा अनुवाद — कृपया जाँच गर्नुहोस्।']};
+const ROLES={seeker:['discover','detail','compare','assistant','profile'],owner:['leads','listings','income'],operator:['dash','bookings'],staff:['tasks','report'],admin:['verify']};
+const RDESC={seeker:['Find & book','खोज र बुक'],owner:['List & earn','सूची र आम्दानी'],operator:['Run branches','शाखा सञ्चालन'],staff:['Daily tasks','दैनिक काम'],admin:['Verify & trust','प्रमाणीकरण']};
+const CRIT=[['budget','Budget fit','v'],['commute','Commute time','e'],['transport','Public transport','e'],['gym','Gym nearby','e'],['shops','Shops & market','e']];
+const L=[
+ {id:'patan',name:'Room 2',area:'Patan',owner:'Jikmis Patan',kind:'Jikmis branch',rent:22000,min:15,fare:1200,x:222,y:212,avail:'Free from 1 Jan',hue:0,
+  s:{budget:72,commute:100,transport:90,gym:95,shops:78},sc:{commute:86},
+  pro:['~15 min to college','Bus stop 200 m','Gym 300 m'],con:['NPR 4,000 over target rent'],unk:['Parking'],
+  facts:[['Rent','NPR 22,000 / mo','v'],['Wi-Fi','100 Mbps fibre','v'],['Water','24 h tank','v'],['Furnished','Yes','v'],['Travel to college','~15 min by bus','e'],['Nearest gym','300 m','e'],['Bus stop','200 m','e'],['Parking','Not provided','u']]},
+ {id:'jham',name:'Studio',area:'Jhamsikhel',owner:'Landlord · S. Maharjan',kind:'Independent',rent:20500,min:20,fare:1500,x:186,y:222,avail:'Free from 1 Jan',hue:1,
+  s:{budget:85,commute:85,transport:80,gym:60,shops:85},sc:{commute:78},
+  pro:['~20 min to college','Cafés & shops nearby'],con:['Gym 600 m'],unk:['Parking','Water hours'],
+  facts:[['Rent','NPR 20,500 / mo','v'],['Wi-Fi','60 Mbps','v'],['Water','Unknown hours','u'],['Furnished','Partly','v'],['Travel to college','~20 min by bus','e'],['Nearest gym','600 m','e'],['Parking','Unknown','u']]},
+ {id:'thamel',name:'Room 4',area:'Thamel',owner:'Jikmis Thamel',kind:'Jikmis branch',rent:17000,min:35,fare:2200,x:178,y:118,avail:'Free now',hue:2,
+  s:{budget:100,commute:40,transport:62,gym:98,shops:95},sc:{commute:52},
+  pro:['Low rent','Gym 150 m','Market on doorstep'],con:['~35 min to college'],unk:[],
+  facts:[['Rent','NPR 17,000 / mo','v'],['Wi-Fi','100 Mbps','v'],['Water','24 h','v'],['Furnished','Yes','v'],['Travel to college','~35 min by bus','e'],['Nearest gym','150 m','e'],['Parking','Bike only','v']]},
+ {id:'boudha',name:'Apartment A',area:'Boudha',owner:'Jikmis Boudha',kind:'Jikmis branch',rent:18000,min:55,fare:3500,x:306,y:108,avail:'Free from 15 Jan',hue:3,
+  s:{budget:100,commute:15,transport:77,gym:80,shops:90},sc:{commute:0,transport:38},
+  pro:['Lowest rent','Gym & market nearby'],con:['~55 min each way to college'],unk:[],
+  facts:[['Rent','NPR 18,000 / mo','v'],['Wi-Fi','100 Mbps','v'],['Water','24 h','v'],['Furnished','Yes','v'],['Travel to college','~55 min by bus','e'],['Nearest gym','400 m','e'],['Parking','Yes','v']]},
+ {id:'kirtipur',name:'2-bed flat',area:'Kirtipur',owner:'Landlord A',kind:'Independent',rent:15000,min:40,fare:2400,x:104,y:226,avail:'Free now',pending:true,hue:4,
+  s:{budget:100,commute:45,transport:50,gym:20,shops:60},sc:{commute:40},
+  pro:['Cheapest option','Quiet area'],con:['~40 min to college','No gym within 1 km'],unk:['Wi-Fi speed','Water hours'],
+  facts:[['Rent','NPR 15,000 / mo','e'],['Wi-Fi','Unknown','u'],['Water','Unknown','u'],['Furnished','No','e'],['Travel to college','~40 min by bus','e'],['Nearest gym','1.4 km','e']]}
+];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const newJoin=()=>({step:1,name:'',id:'',sent:false,stay:'Monthly',target:20000,max:24000,move:'January',dest:'',limit:'30 min',mode:'Bus',work:'Office / campus',rhythm:'Flexible',vibe:'Balanced',must:['Wi-Fi'],top:[]});
+const S={auth:'login',j:newJoin(),user:store.get('lm-user',null),lang:store.get('lm-lang','en'),role:'seeker',tab:'discover',w:store.get('lm-w',{budget:4,commute:5,transport:3,gym:2,shops:1}),scen:false,sel:'patan',cmp:['boudha','patan'],
+ login:{step:1,id:''},bk:null,
+ profile:store.get('lm-profile',null)||{stay:'Monthly',target:20000,max:24000,dest:'College, Pulchowk (Lalitpur)',limit:30,mode:'Bus',must:['Gym','Bus stop','Wi-Fi']},
+ chat:[{mine:1,t:'I study near Pulchowk. Need a room from next month under NPR 22,000, gym nearby, max 30 min by bus.'},{ai:1,list:1,tool:'search_listings() · match_score() · check_availability()'}],
+ tasks:[{t:'Check-in · Room 4',d:'Guest arrives 14:00 · ID check',k:'Check-in',done:false},{t:'Clean Room 1',d:'Created on checkout at 11:05',k:'Cleaning',done:false},{t:'Clean Room 3',d:'Created on checkout at 10:20',k:'Cleaning',done:true},{t:'Count towels & linen',d:'Weekly inventory',k:'Inventory',done:false},{t:'Leaking tap · Room 2',d:'Reported yesterday · room still open',k:'Maintenance',done:false}],
+ leads:[{who:'Student',room:'Room 2, Patan',score:88,txt:'Move-in 1 Jan · 6 months · budget fits · college 12 min away · wants gym (300 m ✓)',st:''},{who:'Young professional',room:'Room 2, Patan',score:74,txt:'Move-in 15 Jan · 12 months · works in Baneshwor · 28 min by bus',st:''},{who:'Visiting researcher',room:'Room 1, Patan',score:69,txt:'3-night stay 20–23 Dec · needs fast Wi-Fi ✓ · parking unknown',st:''}],
+ ver:{patan:'v',jham:'e',kirtipur:'u'}};
+const t=k=>(T[k]||[k,k])[S.lang=='ne'?1:0];
+const val=(l,k)=>S.scen&&l.sc[k]!=null?l.sc[k]:l.s[k];
+const score=l=>{let a=0,b=0;for(const[k]of CRIT){a+=S.w[k]*val(l,k);b+=S.w[k]}return b?Math.round(a/b):0};
+const ranked=()=>L.map(l=>({...l,sc2:score(l)})).sort((a,b)=>b.sc2-a.sc2);
+const hours=l=>{const m=S.scen&&l.sc.commute!=null&&l.sc.commute<l.s.commute?l.min+(l.s.commute-l.sc.commute)*.4:l.min;return m*2*22/60};
+const ring=(n,sz)=>{const r=16,c=2*Math.PI*r;return`<div class="ring ${sz||''}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--sur2)" stroke-width="4"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c*n/100} ${c}"/></svg><b>${n}</b></div>`};
+const badge=k=>`<span class="badge ${k}">${t(k)}</span>`;
+const lvl=n=>(S.lang=='ne'?['बन्द','कम','कम-मध्यम','मध्यम','मध्यम-उच्च','उच्च']:['Off','Low','Low-med','Medium','Med-high','High'])[n];
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)};
+const HUES=[['#cfe6d6','#15803d'],['#f4e3cf','#b45309'],['#dbe4f6','#0b3d91'],['#f1dada','#a3233a'],['#e6e1f2','#5b4b8a']];
+const house=(h,vb)=>{const[a,b]=HUES[h];return`<svg viewBox="${vb||'0 0 220 168'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="${a}"/><circle cx="180" cy="40" r="18" fill="#fff" opacity=".7"/><path d="M0 130 Q60 105 120 122 T260 115 V200 H0Z" fill="${b}" opacity=".18"/><rect x="45" y="70" width="90" height="80" fill="#fff"/><path d="M38 72 L90 38 L142 72Z" fill="${b}"/><rect x="135" y="92" width="50" height="58" fill="#fff" opacity=".75"/>${[0,1].map(i=>`<rect x="${58+i*38}" y="84" width="22" height="22" fill="${a}" stroke="${b}" stroke-width="2"/>`).join('')}<rect x="80" y="118" width="20" height="32" fill="${b}" opacity=".8"/><rect x="0" y="150" width="400" height="50" fill="${b}" opacity=".12"/></svg>`};
+
+function mapSvg(vb,small){
+ const r=ranked(),dest=S.scen?{x:262,y:162,n:'Job · Baneshwor'}:{x:226,y:196,n:'College · Pulchowk'};
+ return`<svg viewBox="${vb||'0 66 400 210'}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of listings around Kathmandu valley">
+ <path d="M0 95 C80 70 160 100 230 78 S360 62 400 85 V0 H0Z" fill="var(--hill)"/><path d="M0 270 C90 248 200 280 290 258 S380 262 400 255 V330 H0Z" fill="var(--hill)"/>
+ <ellipse cx="205" cy="165" rx="112" ry="78" fill="none" stroke="var(--road)" stroke-width="7"/>
+ <path d="M40 260 C120 215 160 200 205 190 S300 170 340 120 S380 70 400 60" fill="none" stroke="var(--river)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M150 60 C160 100 175 130 205 190" fill="none" stroke="var(--river)" stroke-width="5"/>
+ ${small?'':`<line x1="${dest.x}" y1="${dest.y}" x2="${r[0].x}" y2="${r[0].y}" stroke="var(--blue)" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>
+ <g><rect x="${dest.x-9}" y="${dest.y-9}" width="18" height="18" rx="4" fill="var(--blue)"/><path d="M${dest.x-5} ${dest.y+1} l5-6 5 6 M${dest.x-3} ${dest.y} v5 h6 v-5" stroke="#fff" fill="none" stroke-width="1.6"/><text x="${dest.x+14}" y="${dest.y+4}">${dest.n}</text></g>`}
+ ${r.map((l,i)=>`<g class="pin" data-open="${l.id}"><ellipse cx="${l.x}" cy="${l.y+16}" rx="7" ry="3" fill="#0003"/><path d="M${l.x} ${l.y+14} C${l.x-14} ${l.y-2} ${l.x-14} ${l.y-22} ${l.x} ${l.y-22} S${l.x+14} ${l.y-2} ${l.x} ${l.y+14}Z" fill="${i==0?'var(--acc)':'var(--bg)'}" stroke="var(--acc)" stroke-width="2"/><text x="${l.x}" y="${l.y-4}" text-anchor="middle" style="fill:${i==0?'var(--onacc)':'var(--ink)'};stroke:none;font-weight:800">${l.sc2}</text><text x="${l.x}" y="${l.y+30}" text-anchor="middle">${l.area}</text></g>`).join('')}
+ </svg>`}
+
+const resultsHtml=()=>ranked().map(l=>`<button class="item${l.id==S.sel?' hl':''}" data-open="${l.id}">${ring(l.sc2,'md')}<div><h3>${l.name}, ${l.area} <span>· ${l.kind}</span></h3><div class="meta"><span class="price">${npr(l.rent)}/mo</span> · ~${l.min} min · ${l.avail}${l.pending?' · awaiting verification':''}</div><div class="why">${l.pro.slice(0,2).map(x=>`<span class="pro">✓ ${x}</span>`).join('')}${l.con.slice(0,1).map(x=>`<span class="con">✕ ${x}</span>`).join('')}${l.unk.length?`<span class="unk">${l.unk.length} unknown</span>`:''}</div></div><div class="thumb">${house(l.hue)}</div></button>`).join('');
+const pickHtml=()=>{const l=ranked()[0];return`<span class="lbl">${t('bestPick')}</span><div class="row" style="gap:16px;flex-wrap:nowrap">${ring(l.sc2,'big')}<div><h2>${l.name}, ${l.area}</h2><p class="price" style="margin-top:4px">${npr(l.rent)}/mo · ~${l.min} min</p></div></div><div class="why" style="flex-direction:column;gap:2px">${l.pro.map(x=>`<span class="pro">✓ ${x}</span>`).join('')}${l.con.map(x=>`<span class="con">✕ ${x}</span>`).join('')}</div><div class="row end"><button class="btn" data-open="${l.id}">${t('open')}</button><button class="btn p" data-book="${l.id}">${t('bookPay')}</button></div>`};
+
+const V={
+discover(){const p=S.profile;return`<div class="head"><div><h1>${t('hDiscover')}</h1><p class="sub">${p.stay} · up to ${npr(p.max)} · ${esc(p.dest)} ≤ ${p.limit} min by ${p.mode.toLowerCase()} · ${p.must.join(', ')}${p.vibe?' · '+esc(p.vibe)+' home':''}</p></div><button class="btn" data-go="profile">${t('editProfile')}</button></div>
+<div class="mapband"><div class="fig" id="map">${mapSvg()}<span class="leg">Pins show match % · Sample listings</span></div><div class="pick" id="pick">${pickHtml()}</div></div>
+<div class="disc"><aside class="panel"><h3>${t('matters')}</h3><p class="note" style="margin-top:2px">${t('slideNote')}</p><div class="sls">
+${CRIT.map(([k])=>`<div class="sl"><label for="w-${k}">${t(k)} <b id="wl-${k}">${lvl(S.w[k])}</b></label><input type="range" id="w-${k}" min="0" max="5" value="${S.w[k]}" data-w="${k}"></div>`).join('')}</div>
+<label class="toggle"><input type="checkbox" id="scen" ${S.scen?'checked':''}> ${t('scen')}</label>
+<p class="note">${t('hardNote')}</p></aside>
+<section class="list" id="results" aria-label="${t('results')}">${resultsHtml()}</section></div>`},
+detail(){const l=L.find(x=>x.id==S.sel),n=score(l),h=hours(l);return`<div class="head"><button class="btn" data-go="discover">${t('back')}</button><div class="row">${L.map(x=>`<button class="chip" data-sel="${x.id}" style="${x.id==l.id?'background:var(--ink);color:var(--bg)':''}">${x.area}</button>`).join('')}</div></div>
+<div class="det"><div><div class="photo">${house(l.hue,'0 0 400 200')}</div>
+<div class="hero">${ring(n,'big')}<div><h1>${l.name}, ${l.area}</h1><p class="sub">${l.owner} · ${npr(l.rent)}/month · ${l.avail}</p><div class="row" style="margin-top:12px"><button class="btn p" data-book="${l.id}">${t('bookPay')}</button><button class="btn" data-act="Visit requested for Saturday 11:00 — the owner will confirm">${t('visit')}</button><button class="btn" data-act="Inquiry sent with your ${n}% match and reasons">${t('inquiry')}</button><button class="btn" data-addcmp="${l.id}">${t('addCmp')}</button></div></div></div>
+<div class="card" style="margin-top:20px"><h2>${t('why')} ${n}%</h2><p class="note">Match % = Σ(weight × criterion score) ÷ Σ weights</p>
+${CRIT.map(([k,lab,src])=>`<div class="crit"><span>${lab} <span class="note">×${S.w[k]}</span></span><div class="track"><i style="width:${val(l,k)}%"></i></div><span class="num">${val(l,k)}</span>${badge(src)}</div>`).join('')}
+<div class="g2" style="margin-top:16px"><div>${l.pro.map(x=>`<p class="pro">✓ ${x}</p>`).join('')}</div><div>${l.con.map(x=>`<p class="con">✕ ${x}</p>`).join('')}${l.unk.length?`<p class="unk">${l.unk.length} fact${l.unk.length>1?'s':''} unknown (${l.unk.join(', ')}) — scored neutral</p>`:''}</div></div></div></div>
+<aside class="list"><div class="card"><h2>${t('cost')}</h2><table><tr><td>Rent</td><td class="n">${npr(l.rent)}</td></tr><tr><td>Transport fares</td><td class="n">${npr(l.fare)}</td></tr><tr><th>Money total</th><th class="n">${npr(l.rent+l.fare)}</th></tr><tr><td>Hours travelling</td><td class="n">≈ ${Math.round(h)} h</td></tr></table><p class="note">Round trip × 22 study days.</p></div>
+<div class="card"><h2>${t('facts')}</h2><div class="facts">${l.facts.map(([a,b,c])=>`<div class="fact"><span>${a}</span><span class="row" style="gap:8px"><span>${b}</span>${badge(c)}</span></div>`).join('')}</div></div></aside></div>`},
+compare(){const[a,b]=S.cmp.map(id=>L.find(x=>x.id==id)),A=score(a),B=score(b),ha=hours(a),hb=hours(b),ma=a.rent+a.fare,mb=b.rent+b.fare,opt=x=>L.map(l=>`<option value="${l.id}" ${l.id==x?'selected':''}>${l.name}, ${l.area}</option>`).join('');
+ const dm=mb-ma,dh=ha-hb,per=dh>0&&dm>0?Math.round(dm/dh):null,cell=(x,y,hi)=>`<td class="n ${hi?'win':''}">${x}</td><td class="n ${!hi&&x!=y?'win':''}">${y}</td>`;
+ return`<div class="head"><div><h1>${t('hCompare')}</h1><p class="sub">${t('subCompare')}</p></div><label class="toggle"><input type="checkbox" id="scen" ${S.scen?'checked':''}> ${t('scen')}</label></div>
+<div class="g2" style="margin-bottom:20px">${[[a,A,0],[b,B,1]].map(([l,n,i])=>`<div class="card"><div class="field"><select id="cmp${i}" data-cmp="${i}" aria-label="Listing ${i+1}">${opt(l.id)}</select></div><div class="hero">${ring(n,'big')}<div><h2>${l.name}, ${l.area}</h2><p class="price" style="margin-top:4px">${npr(l.rent)}/month</p><div class="why" style="margin-top:8px">${l.pro.map(x=>`<span class="pro">✓ ${x}</span>`).join('')}${l.con.map(x=>`<span class="con">✕ ${x}</span>`).join('')}</div></div></div></div>`).join('')}</div>
+<div class="g2"><div class="card scroll"><h2>Criteria</h2><table><tr><th>Criterion</th><th class="n">${a.area}</th><th class="n">${b.area}</th></tr>${CRIT.map(([k,lab])=>`<tr><td>${lab}</td>${cell(val(a,k),val(b,k),val(a,k)>val(b,k))}</tr>`).join('')}<tr><th>Match</th>${cell(A+'%',B+'%',A>B)}</tr></table></div>
+<div class="card scroll"><h2>${t('cost')}</h2><table><tr><th></th><th class="n">${a.area}</th><th class="n">${b.area}</th></tr><tr><td>Rent</td><td class="n">${npr(a.rent)}</td><td class="n">${npr(b.rent)}</td></tr><tr><td>Transport fares</td><td class="n">${npr(a.fare)}</td><td class="n">${npr(b.fare)}</td></tr><tr><th>Money</th>${cell(npr(ma),npr(mb),ma<mb)}</tr><tr><td>Hours travelling</td>${cell('≈ '+Math.round(ha)+' h','≈ '+Math.round(hb)+' h',ha<hb)}</tr></table>
+<p style="margin-top:14px">${per?`<b>${b.area}</b> costs about ${npr(dm)} more per month but gives back about <b>${Math.round(dh)} hours</b> — roughly ${npr(per)} per hour saved.`:'Pick two listings where one is cheaper and the other faster to see the cost of time.'}</p></div></div>
+<div class="row" style="margin-top:18px"><button class="btn" data-act="Shortlist link copied — share it with family">Share shortlist with family</button><button class="btn p" data-book="${A>=B?a.id:b.id}">${t('bookPay')} · ${(A>=B?a:b).area}</button></div>`},
+assistant(){const r=ranked().slice(0,3);return`<div class="head"><div><h1>${t('hAsk')}</h1><p class="sub">English or Nepali. The assistant reads live listings through the backend and never invents prices or books without your “yes”.</p></div></div>
+<div class="chat">${S.chat.map(m=>m.mine?`<div class="msg mine">${esc(m.t)}</div>`:`<div class="msg ai">${m.list?`I found ${r.length} good matches available from 1 January:<ol>${r.map(l=>`<li><b>${l.sc2}%</b> ${l.name}, ${l.area} — ${npr(l.rent)} · ~${l.min} min</li>`).join('')}</ol>${r.some(l=>l.unk.length)?'Some facts are unknown (parking for one). ':''}Want to compare them or book a visit?`:esc(m.t)}${m.tool?`<div class="tool">${m.tool}</div>`:''}</div>`).join('')}</div>
+<form class="composer" id="ask"><input id="q" placeholder="Book a visit for the Patan room on Saturday" autocomplete="off" aria-label="Message"><button class="btn p">${t('send')}</button></form>
+<div class="row" style="margin-top:10px">${['Book a visit for the Patan room on Saturday','Compare the top two','Why is Boudha lower?','पाटन नजिक जिम भएको कोठा'].map(x=>`<button class="chip" data-q="${x}">${x}</button>`).join('')}</div>`},
+profile(){const p=S.profile,seg=(k,o)=>`<div class="seg">${o.map(x=>`<button type="button" class="${(Array.isArray(p[k])?p[k].includes(x):p[k]==x)?'on':''}" data-seg="${k}" data-v="${x}">${x}</button>`).join('')}</div>`;
+ return`<div class="head"><div><h1>${t('hProfile')}</h1><p class="sub">Fill it once. Every listing is scored and explained from it.</p></div></div>
+<form class="form card" id="prof"><div class="field"><span>Stay type</span>${seg('stay',['Nightly','Monthly','Long-term','Buy'])}</div>
+<div class="g2"><label class="field"><span>Target rent (NPR)</span><input id="p-target" type="number" value="${p.target}"></label><label class="field"><span>Maximum (NPR)</span><input id="p-max" type="number" value="${p.max}"></label></div>
+<label class="field"><span>Work or study location</span><input id="p-dest" value="${esc(p.dest)}"></label>
+<div class="g2"><label class="field"><span>Commute limit (min)</span><input id="p-limit" type="number" value="${p.limit}"></label><div class="field"><span>Travel mode</span>${seg('mode',['Walk','Bus','Bike','Car'])}</div></div>
+<div class="field"><span>Must-have nearby</span>${seg('must',['Gym','Bus stop','Wi-Fi','Market','Hospital','School','Park','Parking'])}</div>
+<p class="note" style="margin-bottom:14px">Location is used only for matching, with your consent. Nothing about religion, caste, ethnicity or gender is ever asked or scored.</p>
+<button class="btn p">${t('save')}</button></form>`},
+leads(){return`<div class="head"><div><h1>${t('hLeads')}</h1><p class="sub">Inquiries arrive with the seeker’s score and reasons.</p></div><span class="chip">${S.leads.filter(l=>!l.st).length} new</span></div>
+${S.leads.map((l,i)=>`<div class="lead">${ring(l.score)}<div><h3>${l.who} · ${l.room}</h3><p class="meta">${l.txt}</p>${l.st?`<span class="badge ${l.st=='Declined'?'u':'ok'}">${l.st}</span>`:`<div class="row"><button class="btn p" data-lead="${i}" data-st="Visit accepted">${t('accept')}</button><button class="btn" data-lead="${i}" data-st="Message sent">${t('message')}</button><button class="btn" data-lead="${i}" data-st="Declined">${t('decline')}</button></div>`}</div></div>`).join('')}<p class="sample">Sample leads.</p>`},
+listings(){return`<div class="head"><div><h1>${t('hListings')}</h1><p class="sub">Price, availability and verification for each room.</p></div><button class="btn p" data-act="Listing builder opens: rooms, photos, map pin, amenities">${t('newListing')}</button></div>
+<div class="kpis">${L.filter(l=>l.kind=='Jikmis branch').map(l=>`<div class="card"><div class="photo" style="height:120px;margin-bottom:12px">${house(l.hue,'0 0 400 200')}</div><h3>${l.name}, ${l.area}</h3><p class="meta">${npr(l.rent)}/mo · ${l.avail}</p><div class="row">${badge('v')}<span class="chip">${l.facts.filter(f=>f[2]=='u').length} unknown</span></div><div class="row" style="margin-top:12px"><button class="btn" data-act="Calendar opened">Calendar</button><button class="btn" data-act="Price editor opened">Edit price</button></div></div>`).join('')}</div>
+<p class="note">Every 90 days you’ll be asked to confirm price and availability; unconfirmed facts drop to “unknown”.</p>`},
+income(){const m=[['Jul',182],['Aug',196],['Sep',204],['Oct',221],['Nov',238],['Dec',226]],mx=250;return`<div class="head"><div><h1>${t('hIncome')}</h1><p class="sub">Thousand NPR per month, all rooms.</p></div></div>
+<div class="g2"><div class="card">${m.map(([a,b])=>`<div class="hbar"><span>${a}</span><div class="track" style="height:18px"><i style="width:${b/mx*100}%"></i></div><span class="num">${b}k</span></div>`).join('')}</div>
+<div class="card"><h2>Next payout</h2><div class="kpi" style="background:none;padding:0;margin-top:6px"><b>${npr(226000)}</b><span>on 1 Jan · card &amp; wallet</span></div><table style="margin-top:12px"><tr><td>Rent due · 3 tenants</td><td class="n">${npr(64000)}</td></tr><tr><td>Overdue · 1 tenant</td><td class="n con">${npr(18000)}</td></tr></table></div></div><p class="sample" style="margin-top:10px">Sample values for illustration.</p>`},
+dash(){const b=[['Boudha',78,412,2,81],['Thamel',86,538,3,76],['Patan',83,467,1,82]];return`<div class="head"><div><h1>${t('hDash')}</h1><p class="sub">Boudha · Thamel · Patan — December to date</p></div></div>
+<div class="kpis"><div class="kpi"><b>82%</b><span>${t('occ')}</span></div><div class="kpi"><b>6</b><span>${t('openTasks')}</span></div><div class="kpi"><b>79%</b><span>${t('avgMatch')}</span></div><div class="kpi"><b>3</b><span>${t('branches')}</span></div></div>
+<div class="g2"><div class="card"><h2>${t('occ')}</h2>${b.map(x=>`<div class="hbar"><span>${x[0]}</span><div class="track" style="height:18px"><i style="width:${x[1]}%"></i></div><span class="num">${x[1]}%</span></div>`).join('')}</div>
+<div class="card scroll"><h2>Branch summary</h2><table><tr><th>Branch</th><th class="n">Revenue</th><th class="n">Tasks</th><th class="n">Avg match</th></tr>${b.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[2]}k</td><td class="n">${x[3]}</td><td class="n">${x[4]}%</td></tr>`).join('')}</table></div></div><p class="sample" style="margin-top:10px">Sample values for illustration.</p>`},
+bookings(){const r=[['Asha G.','Room 2 · Patan','1 Jan – 30 Jun','Monthly','Paid'],['Tom R.','Room 4 · Thamel','20–23 Dec','Nightly','Paid'],['Bikash S.','Room 1 · Boudha','15 Jan – 14 Apr','Monthly','Deposit'],['Mei L.','Room 3 · Thamel','24–26 Dec','Nightly','Pending'],...S.myBookings||[]];return`<div class="head"><div><h1>${t('hBookings')}</h1><p class="sub">Web, app and staff entries in one ledger.</p></div></div><div class="card scroll"><table><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Type</th><th>Payment</th></tr>${r.map(x=>`<tr>${x.map((c,i)=>`<td>${i==4?`<span class="badge ${c=='Paid'?'ok':c=='Pending'?'u':'e'}">${esc(c)}</span>`:esc(c)}</td>`).join('')}</tr>`).join('')}</table></div><p class="sample" style="margin-top:10px">Sample bookings.</p>`},
+tasks(){const d=S.tasks.filter(x=>x.done).length;return`<div class="head"><div><h1>${t('hTasks')}</h1><p class="sub">${d} of ${S.tasks.length} done · you only see your branch</p></div></div>
+${S.tasks.map((x,i)=>`<label class="task${x.done?' done':''}"><input type="checkbox" data-task="${i}" ${x.done?'checked':''}><div><h3>${esc(x.t)}</h3><p class="meta" style="margin:0">${esc(x.d)}</p></div><span class="chip tag">${x.k}</span></label>`).join('')}`},
+report(){return`<div class="head"><div><h1>${t('hReport')}</h1><p class="sub">Opens a maintenance ticket and alerts the manager.</p></div></div>
+<form class="form card" id="rep"><label class="field"><span>Room</span><select id="r-room"><option>Room 1</option><option>Room 2</option><option>Room 3</option><option>Room 4</option></select></label><label class="field"><span>What’s wrong?</span><input id="r-txt" placeholder="e.g. No hot water"></label><label class="toggle"><input type="checkbox" id="r-block"> Block the room until fixed</label><button class="btn p" style="margin-top:8px">${t('sendReport')}</button></form>`},
+verify(){const q=L.filter(l=>S.ver[l.id]);return`<div class="head"><div><h1>${t('hVerify')}</h1><p class="sub">Every fact is marked verified, estimated or unknown — never guessed.</p></div></div>
+${q.map(l=>`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h2>${l.name}, ${l.area}</h2><p class="meta">${l.owner}</p></div>${badge(S.ver[l.id])}</div><div class="facts two" style="margin-top:8px">${l.facts.map(([a,b,c])=>`<div class="fact"><span>${a}: ${b}</span>${badge(c)}</div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn b" data-ver="${l.id}" data-s="v">${t('markV')}</button><button class="btn" data-ver="${l.id}" data-s="u">${t('flag')}</button></div></div>`).join('')}`}
+};
+
+Object.assign(T,{
+portalTitle:['Partner portal','साझेदार पोर्टल'],portalSub:['For owners, operators, staff and admins. Sign in with your account — your assigned role decides which dashboard and data you can see.','घरधनी, सञ्चालक, कर्मचारी र प्रशासकका लागि। आफ्नो खाताबाट साइन इन गर्नुहोस् — तोकिएको भूमिकाले तपाईंले देख्ने ड्यासबोर्ड र डाटा निर्धारण गर्छ।'],
+partnerSignin:['Partner sign in','साझेदार साइन इन'],home:['← Back to home','← गृहपृष्ठमा फर्कनुहोस्'],
+demo:['Demo accounts — tap one to fill it in','डेमो खाताहरू — भर्न एउटा थिच्नुहोस्'],newHere:['New here? Explore your match','नयाँ हुनुहुन्छ? आफ्नो मेल खोज्नुहोस्'],
+seekerInstead:['Looking for a place? Find your match instead','घर खोज्दै हुनुहुन्छ? आफ्नो मेल खोज्नुहोस्'],
+joinTitle:['Let’s find your match','तपाईंको मेल खोजौं'],joinSub:['Six short steps. Your answers shape every score you’ll see.','छ छोटा चरण। तपाईंका उत्तरले हरेक स्कोर तय गर्छ।'],
+j1:['Create your profile','प्रोफाइल बनाउनुहोस्'],j2:['Stay & budget','बसाइ र बजेट'],j3:['Your daily routine','दैनिक दिनचर्या'],j4:['Your lifestyle','तपाईंको जीवनशैली'],j5:['What matters most','के बढी महत्त्वपूर्ण'],j6:['Finding your matches','मेल खोज्दै'],
+name:['Your name','तपाईंको नाम'],nextBtn:['Next','अर्को']});
+const DEMO={'owner@demo.jikmis':'owner','operator@demo.jikmis':'operator','staff@demo.jikmis':'staff','admin@demo.jikmis':'admin'};
+const PERM={seeker:'your matches, bookings and messages',owner:'your own properties, leads and income',operator:'all Jikmis branches: pricing, finance and staff',staff:'today’s tasks at the Thamel branch only',admin:'listing verification and platform settings'};
+const JSTEPS=['j1','j2','j3','j4','j5','j6'];
+const artHead=()=>`<div class="row" style="justify-content:space-between"><a class="logo" href="index.html" style="margin:0;text-decoration:none;color:inherit"><i style="background:var(--onacc);color:var(--acc)">J</i>Jikmis LifeMatch</a></div>`;
+
+function loginView(){const g=S.login,portal=S.auth=='portal';return`<div class="login"><section class="art">${artHead()}<h1>${portal?t('portalTitle'):t('welcome')}</h1><p>${portal?t('portalSub'):t('welcomeSub')}</p>
+${portal?`<div class="rolegrid">${['owner','operator','staff','admin'].map(r=>`<div><b>${t(r)}</b><span>${PERM[r]}</span></div>`).join('')}</div>`:`<div class="mini">${mapSvg('20 70 360 200',1)}</div>`}</section>
+<section class="formside"><a class="back" href="index.html">${t('home')}</a><div class="row" style="justify-content:space-between;margin:14px 0 24px"><h1>${portal?t('partnerSignin'):t('signin')}</h1>${langHtml()}</div><p class="sub" style="margin:-12px 0 20px">${t('signinSub')}</p>
+<form id="loginForm"><label class="field"><span>${t('phone')}</span><input id="l-id" value="${esc(g.id)}" placeholder="${portal?'you@company.com':'98XXXXXXXX'}" autocomplete="username" ${g.step>1?'readonly':''}></label>
+${g.step>1?`<label class="field"><span>${t('code')}</span><input id="l-code" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"></label><button class="btn p w">${t('signin')}</button><button type="button" class="btn w" style="margin-top:8px;border:0" data-relogin="1">Use a different account</button>`:`<button class="btn p w">${t('sendCode')}</button>`}</form>
+${g.step==1?`<div class="demo"><span class="note" style="margin:0 0 6px;display:block">${t('demo')}</span><div class="row" style="gap:6px">${Object.keys(DEMO).map(a=>`<button type="button" class="chip" data-demo="${a}">${a}</button>`).join('')}${portal?'':'<span class="note" style="margin:0">Any other phone or email signs in as a seeker.</span>'}</div></div>`:''}
+${portal?`<p class="note" style="margin-top:18px"><a href="#join">${t('seekerInstead')}</a></p>`:`<div class="or">${t('or')}</div><button class="btn w" data-google="1">${t('google')}</button><p class="note" style="margin-top:14px"><a href="#join">${t('newHere')}</a></p>`}
+<p class="note" style="margin-top:18px">${t('terms')}</p><p class="note">Prototype: no real sign-in, nothing is sent.</p></section></div>`}
+
+function joinView(){const j=S.j,st=j.step,seg=(k,o,multi)=>`<div class="seg">${o.map(x=>`<button type="button" class="${(multi?j[k].includes(x):j[k]==x)?'on':''}" data-jset="${k}" data-v="${x}" ${multi?'data-multi="1"':''}>${x}</button>`).join('')}</div>`;
+ let body='';
+ if(st==1)body=`<label class="field"><span>${t('name')}</span><input id="j-name" value="${esc(j.name)}" autocomplete="name" placeholder="e.g. Asha"></label><label class="field"><span>${t('phone')}</span><input id="j-id" value="${esc(j.id)}" autocomplete="username" placeholder="98XXXXXXXX" ${j.sent?'readonly':''}></label>${j.sent?`<label class="field"><span>${t('code')}</span><input id="j-code" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"></label>`:''}`;
+ if(st==2)body=`<div class="field"><span>What are you looking for?</span>${seg('stay',['Nightly','Monthly','Long-term','Buy'])}</div><div class="g2"><label class="field"><span>Comfortable rent (NPR / month)</span><input id="j-target" type="number" value="${j.target}"></label><label class="field"><span>Absolute maximum</span><input id="j-max" type="number" value="${j.max}"></label></div><div class="field"><span>Move in</span>${seg('move',['January','February','March','Flexible'])}</div>`;
+ if(st==3)body=`<label class="field"><span>Where do you work or study?</span><input id="j-dest" value="${esc(j.dest)}" placeholder="e.g. College, Pulchowk"></label><div class="field"><span>Longest commute you’d accept</span>${seg('limit',['15 min','30 min','45 min','60 min'])}</div><div class="field"><span>How do you usually travel?</span>${seg('mode',['Walk','Bus','Bike','Car'])}</div><div class="field"><span>How do you work?</span>${seg('work',['Office / campus','Hybrid','Work from home'])}</div>`;
+ if(st==4)body=`<div class="field"><span>Your daily rhythm</span>${seg('rhythm',['Early riser','Flexible','Night owl'])}</div><div class="field"><span>The home vibe you want</span>${seg('vibe',['Quiet & calm','Balanced','Social & lively'])}</div><div class="field"><span>Must-haves nearby (pick any)</span>${seg('must',['Gym','Bus stop','Wi-Fi','Market','Cafés','Park','Hospital','Parking'],1)}</div>`;
+ if(st==5)body=`<p class="sub" style="margin:-6px 0 14px">Pick your top two. You can fine-tune with sliders later.</p><div class="rolepick">${CRIT.map(([k,lab])=>`<button type="button" class="${j.top.includes(k)?'on':''}" data-jtop="${k}"><b>${j.top.indexOf(k)>=0?(j.top.indexOf(k)+1)+'. ':''}${t(k)}</b><span>${lab}</span></button>`).join('')}</div>`;
+ if(st==6)body=`<div class="checks">${['Checking 5 available homes','Estimating travel time to '+(esc(j.dest)||'your destination'),'Finding gyms, shops and bus stops nearby','Weighing your priorities','Marking verified and unknown facts'].map((x,i)=>`<p style="animation-delay:${i*.45}s">✓ ${x}</p>`).join('')}</div>`;
+ const nextLbl=st==1?(j.sent?t('cont'):t('sendCode')):st==5?'See my matches':t('nextBtn');
+ return`<div class="login"><section class="art">${artHead()}<h1>${t('joinTitle')}</h1><p>${t('joinSub')}</p><ol class="jprog">${JSTEPS.map((k,i)=>`<li class="${i+1<st?'done':i+1==st?'on':''}"><span>${i+1<st?'✓':i+1}</span>${t(k)}</li>`).join('')}</ol></section>
+<section class="formside"><a class="back" href="index.html">${t('home')}</a><div class="row" style="justify-content:space-between;margin:14px 0 6px"><span class="note" style="margin:0">Step ${st} of 6</span>${langHtml()}</div><h1 style="margin-bottom:20px">${t(JSTEPS[st-1])}</h1>
+<form id="joinForm">${body}${st<6?`<div class="row" style="margin-top:8px">${st>1?`<button type="button" class="btn" data-jback="1">${t('backBtn')}</button>`:''}<button class="btn p" style="flex:1">${nextLbl}</button></div>`:''}</form>
+${st==1?`<p class="note" style="margin-top:16px">Already have an account? <a href="#login">${t('signin')}</a> · Property partner? <a href="#portal">${t('portalTitle')}</a></p><p class="note">Prototype: any 6 digits work, nothing is sent.</p>`:''}
+${st==4?'<p class="note" style="margin-top:14px">We never ask about or score religion, caste, ethnicity or gender.</p>':''}</section></div>`}
+
+function readJoin(){const j=S.j,v=id=>$('#'+id)?.value;if(v('j-name')!=null)j.name=v('j-name').trim();if(v('j-id')!=null)j.id=v('j-id').trim();if(v('j-target'))j.target=+v('j-target');if(v('j-max'))j.max=+v('j-max');if(v('j-dest')!=null)j.dest=v('j-dest').trim()}
+function finishJoin(){const j=S.j,w={budget:2,commute:2,transport:2,gym:2,shops:2};
+ if(j.work=='Work from home')w.commute=1;if(j.must.includes('Gym'))w.gym=3;if(j.must.includes('Bus stop'))w.transport=3;if(j.must.includes('Market')||j.vibe=='Social & lively')w.shops=3;
+ if(j.top[0])w[j.top[0]]=5;if(j.top[1])w[j.top[1]]=4;S.w=w;store.set('lm-w',w);
+ S.profile={stay:j.stay,target:j.target,max:j.max,dest:j.dest||'College, Pulchowk (Lalitpur)',limit:parseInt(j.limit),mode:j.mode,must:j.must.length?j.must:['Wi-Fi'],vibe:j.vibe,rhythm:j.rhythm};
+ signIn({id:j.id,name:j.name,role:'seeker'});toast(`Welcome${j.name?', '+j.name.split(' ')[0]:''} — here are your matches`)}
+function signIn(u){S.user=u;store.set('lm-user',u);store.set('lm-profile',S.profile);S.role=u.role;S.tab=ROLES[u.role][0];S.login={step:1,id:''};render();scrollTo({top:0})}
+
+const langHtml=()=>`<div class="lang" role="group" aria-label="Language"><button class="${S.lang=='en'?'on':''}" data-lang="en">EN</button><button class="${S.lang=='ne'?'on':''}" data-lang="ne">नेपाली</button></div>`;
+
+function bookingView(){const b=S.bk;if(!b)return'';const l=L.find(x=>x.id==b.id),nightRate=Math.round(l.rent/25/50)*50;
+ const due=b.type=='Monthly'?[['First month rent',l.rent],['Security deposit (refundable)',l.rent]]:[[`${b.nights} nights × ${npr(nightRate)}`,b.nights*nightRate]],tot=due.reduce((a,x)=>a+x[1],0);
+ const PM=[['Card','Visa · Mastercard'],['eSewa','Mobile wallet'],['Khalti','Mobile wallet'],['ConnectIPS','Bank account']];
+ const step=b.step,stepper=`<div class="steps">${[1,2,3].map(i=>`<span class="${i<=step?'on':''}"></span>`).join('')}</div>`;
+ let body='';
+ if(step==1)body=`<p class="sub" style="margin-bottom:14px">${t('bkStay')} · ${l.name}, ${l.area}</p><div class="field"><span>Stay type</span><div class="seg">${['Monthly','Nightly'].map(x=>`<button type="button" class="${b.type==x?'on':''}" data-bktype="${x}">${t(x.toLowerCase())}</button>`).join('')}</div></div>
+ ${b.type=='Monthly'?`<div class="g2"><label class="field"><span>${t('moveIn')}</span><input type="date" id="bk-date" value="${b.date}"></label><label class="field"><span>${t('months')}</span><select id="bk-months">${[3,6,12].map(m=>`<option ${b.months==m?'selected':''}>${m}</option>`).join('')}</select></label></div>`:`<div class="g2"><label class="field"><span>${t('checkIn')}</span><input type="date" id="bk-date" value="${b.date}"></label><label class="field"><span>${t('nights')}</span><input type="number" id="bk-nights" min="1" max="30" value="${b.nights}"></label></div>`}
+ <table>${due.map(([a,v])=>`<tr><td>${a}</td><td class="n">${npr(v)}</td></tr>`).join('')}<tr><th>Due now</th><th class="n">${npr(tot)}</th></tr></table>
+ <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" data-bkclose="1">${t('close')}</button><button class="btn p" data-bkstep="2">${t('next')}</button></div>`;
+ if(step==2)body=`<p class="sub">${l.name}, ${l.area} · ${b.type=='Monthly'?`${b.months} months from ${b.date}`:`${b.nights} nights from ${b.date}`}</p><div class="field" style="margin-top:14px"><span>${t('method')}</span><div class="pay">${PM.map(([n,d])=>`<button type="button" class="${b.pay==n?'on':''}" data-bkpay="${n}"><b>${n}</b><span>${d}</span></button>`).join('')}</div></div>
+ <p class="note" style="margin-bottom:14px">You’ll finish payment on the ${esc(b.pay)} page. Receipt and invoice are emailed and saved under Bookings.</p>
+ <div class="row" style="justify-content:flex-end"><button class="btn" data-bkstep="1">${t('backBtn')}</button><button class="btn p" data-bkstep="3">${t('pay')} ${npr(tot)}</button></div>`;
+ if(step==3)body=`<div class="done"><div class="tick">✓</div><h2>${t('confirmed')}</h2><p class="sub">${l.name}, ${l.area} · ${npr(tot)} paid by ${esc(b.pay)} · Ref ${b.ref}</p></div>
+ <div class="panel" style="margin:16px 0"><p>✓ Confirmation and directions sent</p><p>✓ Staff check-in task created</p><p>✓ Reminder 24 h before arrival</p></div>
+ <button class="btn p w" data-bkclose="1">${t('close')}</button>`;
+ return`<div class="ov" data-bkclose="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-h"><div class="row" style="justify-content:space-between"><h2 id="bk-h">${t('bkTitle')} · ${[t('bkStay'),t('bkPay'),t('bkDone')][step-1]}</h2><span class="note" style="margin:0">${step}/3</span></div>${stepper}${body}<p class="note">Prototype: no payment is taken.</p></div></div>`}
+
+function render(){
+ document.documentElement.lang=S.lang=='ne'?'ne':'en';
+ if(!S.user){$('#root').innerHTML=S.auth=='join'?joinView():loginView();$('#modal').innerHTML='';if(location.hash.slice(1)!==S.auth)try{history.replaceState(null,'','#'+S.auth)}catch(e){}if(S.auth=='join'&&S.j.step==6)setTimeout(()=>{if(!S.user&&S.j.step==6)finishJoin()},matchMedia('(prefers-reduced-motion: reduce)').matches?600:2800);return}
+ const u=S.user,nm=u.name||u.id||'U';
+ $('#root').innerHTML=`<header class="top"><div class="bar"><a class="logo" href="index.html" style="text-decoration:none;color:inherit"><i>J</i>Jikmis <span>LifeMatch</span></a><span class="rolechip" title="Permissions: ${PERM[S.role]}">${t(S.role)}</span>${langHtml()}<div class="me"><div class="av">${esc(nm[0].toUpperCase())}</div><span>${esc(nm)}</span><button class="btn" data-signout="1">${t('signout')}</button></div></div>
+ <nav class="tabs">${ROLES[S.role].map(k=>`<button class="${k==S.tab?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}</nav></header>
+ <main>${V[S.tab]()}${S.lang=='ne'?`<p class="note" style="margin-top:24px">${t('nepNote')}</p>`:''}</main>`;
+ $('#modal').innerHTML=bookingView();
+ const h=S.role+'-'+S.tab;if(location.hash.slice(1)!==h)try{history.replaceState(null,'','#'+h)}catch(e){}
+}
+function go(tab,role){if(role&&S.user&&role!==S.user.role)return;if(role)S.role=role;S.tab=tab;render();scrollTo({top:0})}
+function fromHash(){const h=location.hash.slice(1);if(['join','portal','login'].includes(h)){if(!S.user){if(S.auth!==h){S.auth=h;S.login={step:1,id:''}}}return}const[r,x]=h.split('-');if(S.user&&r==S.user.role&&ROLES[r].includes(x)){S.role=r;S.tab=x}}
+function aiReply(q){const s=q.toLowerCase(),r=ranked();
+ if(s.includes('visit')||s.includes('book'))return{t:'Visit requested for Saturday, 11:00 at Room 2, Patan. The owner will confirm shortly — I’ll remind you on Friday evening.',tool:'create_visit_request() · after your “yes”'};
+ if(s.includes('compare')){S.cmp=[r[1].id,r[0].id];return{t:`Opened a comparison of ${r[0].area} (${r[0].sc2}%) and ${r[1].area} (${r[1].sc2}%). See the Compare tab.`,tool:'match_score()'}}
+ if(s.includes('boudha')){const b=L.find(l=>l.id=='boudha');return{t:`Boudha scores ${score(b)}% because the commute is ~55 min each way (commute ${val(b,'commute')}/100, your highest weight). Rent and nearby gym score well.`,tool:'match_score()'}}
+ if(/[ऀ-ॿ]/.test(q)){const l=r[0];return{t:`पाटनको ${l.name} ${l.sc2}% मेल खान्छ — ${npr(l.rent)}, कलेज ~${l.min} मिनेट, जिम ३०० मिटर। भ्रमण तय गरूँ?`,tool:'search_listings() · match_score()'}}
+ return{list:1,tool:'search_listings() · match_score()'}}
+function openBooking(id){S.bk={id,step:1,type:'Monthly',date:'2027-01-01',months:6,nights:3,pay:'eSewa',ref:'JLM-'+(10480+Math.floor(Math.random()*500))};render();setTimeout(()=>$('.modal button, .modal input')?.focus(),0)}
+function readBk(){const b=S.bk;if(!b)return;const d=$('#bk-date');if(d)b.date=d.value;const m=$('#bk-months');if(m)b.months=+m.value;const n=$('#bk-nights');if(n)b.nights=Math.max(1,+n.value||1)}
+
+document.addEventListener('click',e=>{const d=e.target.closest('[data-role],[data-tab],[data-go],[data-open],[data-sel],[data-act],[data-addcmp],[data-lead],[data-ver],[data-seg],[data-q],[data-lang],[data-demo],[data-relogin],[data-jset],[data-jtop],[data-jback],[data-google],[data-signout],[data-book],[data-bkstep],[data-bkclose],[data-bktype],[data-bkpay]');if(!d)return;const s=d.dataset;
+ if(s.bkclose){if(s.bkclose=='ov'&&e.target!==d)return;if(S.bk&&S.bk.step==3){const b=S.bk,l=L.find(x=>x.id==b.id);(S.myBookings=S.myBookings||[]).push([S.user.id,`${l.name} · ${l.area}`,`From ${b.date}`,b.type,'Paid'])}S.bk=null;render();return}
+ if(s.lang){S.lang=s.lang;store.set('lm-lang',S.lang);render()}
+ else if(s.demo){$('#l-id').value=s.demo;$('#loginForm').requestSubmit()}
+ else if(s.relogin){S.login={step:1,id:''};render()}
+ else if(s.jset){readJoin();const j=S.j;if(s.multi){const i=j[s.jset].indexOf(s.v);i<0?j[s.jset].push(s.v):j[s.jset].splice(i,1)}else j[s.jset]=s.v;render()}
+ else if(s.jtop){const j=S.j,i=j.top.indexOf(s.jtop);if(i>=0)j.top.splice(i,1);else{j.top.push(s.jtop);if(j.top.length>2)j.top.shift()}render()}
+ else if(s.jback){readJoin();S.j.step--;render()}
+ else if(s.google){signIn({id:'Google user',name:'Google user',role:'seeker'})}
+ else if(s.signout){S.user=null;store.set('lm-user',null);S.login={step:1,id:''};S.j=newJoin();location.href='index.html'}
+ else if(s.role){S.role=s.role;go(ROLES[s.role][0])}
+ else if(s.tab)go(s.tab);else if(s.go)go(s.go);
+ else if(s.book)openBooking(s.book);
+ else if(s.bktype){readBk();S.bk.type=s.bktype;render()}
+ else if(s.bkpay){S.bk.pay=s.bkpay;render()}
+ else if(s.bkstep){readBk();S.bk.step=+s.bkstep;render();if(S.bk.step==3)toast('Payment received — booking confirmed')}
+ else if(s.open||s.sel){S.sel=s.open||s.sel;go('detail','seeker')}
+ else if(s.act)toast(s.act);
+ else if(s.addcmp){S.cmp=[S.cmp[1],s.addcmp];if(S.cmp[0]==S.cmp[1])S.cmp[0]=L.find(l=>l.id!=s.addcmp).id;go('compare')}
+ else if(s.lead){S.leads[s.lead].st=s.st;render();toast(s.st)}
+ else if(s.ver){S.ver[s.ver]=s.s;if(s.s=='v')L.find(l=>l.id==s.ver).facts.forEach(f=>{if(f[2]=='e'&&!/Travel|gym|Bus/.test(f[0]))f[2]='v'});render();toast(s.s=='v'?'Listing verified':'Owner asked to add missing details')}
+ else if(s.seg){const p=S.profile;if(Array.isArray(p[s.seg])){const i=p[s.seg].indexOf(s.v);i<0?p[s.seg].push(s.v):p[s.seg].splice(i,1)}else p[s.seg]=s.v;render()}
+ else if(s.q){$('#q').value=s.q;$('#ask').requestSubmit()}
+});
+document.addEventListener('input',e=>{const x=e.target;
+ if(x.dataset.w){S.w[x.dataset.w]=+x.value;store.set('lm-w',S.w);$('#wl-'+x.dataset.w).textContent=lvl(+x.value);$('#results').innerHTML=resultsHtml();$('#map').firstElementChild.outerHTML=mapSvg();$('#pick').innerHTML=pickHtml()}
+});
+document.addEventListener('change',e=>{const x=e.target;
+ if(x.id=='scen'){S.scen=x.checked;render()}
+ else if(x.dataset.cmp){S.cmp[+x.dataset.cmp]=x.value;render()}
+ else if(x.dataset.task){S.tasks[+x.dataset.task].done=x.checked;render()}
+ else if(x.id=='bk-months'||x.id=='bk-nights'){readBk();render()}
+});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.bk){S.bk=null;render()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id=='loginForm'){const g=S.login;if(g.step==1){g.id=$('#l-id').value.trim();if(!g.id){toast(t('phone'));return}g.step=2;render();toast(t('codeSent'));$('#l-code')?.focus()}else{const c=$('#l-code').value.trim();if(!/^\d{6}$/.test(c)){toast(t('code'));return}
+  const role=DEMO[g.id.toLowerCase()]||'seeker';
+  if(S.auth=='portal'&&role=='seeker'){S.login={step:1,id:g.id};render();toast('This account has no partner role. Use a partner account, or find your match as a seeker.');return}
+  signIn({id:g.id,name:role=='seeker'?g.id:g.id.split('@')[0].replace(/^./,m=>m.toUpperCase()),role});toast(`Signed in as ${t(role)} — you can see ${PERM[role]}`)}}
+ else if(f.id=='joinForm'){readJoin();const j=S.j;
+  if(j.step==1){if(!j.name||!j.id){toast('Add your name and phone or email');return}if(!j.sent){j.sent=true;render();toast(t('codeSent'));$('#j-code')?.focus();return}const c=$('#j-code').value.trim();if(!/^\d{6}$/.test(c)){toast(t('code'));return}}
+  if(j.step==3&&!j.dest){toast('Tell us where you work or study');return}
+  if(j.step==5&&!j.top.length){toast('Pick at least one priority');return}
+  j.step++;render();scrollTo({top:0})}
+ else if(f.id=='ask'){const q=$('#q').value.trim();if(!q)return;S.chat.push({mine:1,t:q},{ai:1,...aiReply(q)});render();$('#q').focus()}
+ else if(f.id=='prof'){const p=S.profile;p.target=+$('#p-target').value;p.max=+$('#p-max').value;p.dest=$('#p-dest').value;p.limit=+$('#p-limit').value;toast('Profile saved — listings rescored');go('discover')}
+ else if(f.id=='rep'){const x=$('#r-txt').value.trim()||'Issue';S.tasks.push({t:x+' · '+$('#r-room').value,d:'Reported just now'+($('#r-block').checked?' · room blocked':''),k:'Maintenance',done:false});toast('Ticket opened, manager alerted');go('tasks')}
+});
+addEventListener('hashchange',()=>{fromHash();render()});
+if(S.user){S.role=S.user.role||'seeker';S.tab=ROLES[S.role][0]}
+fromHash();render();
+addEventListener('pageshow',e=>{if(e.persisted){S.user=store.get('lm-user',null);if(!S.user)S.auth=['join','portal','login'].includes(location.hash.slice(1))?location.hash.slice(1):'login';render()}});
+}
+</script>
+</body>
+</html>

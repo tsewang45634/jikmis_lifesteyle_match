@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jikmis LifeMatch</title>
+<meta name="claude:search" content="Public landing page for a lifestyle-based home and accommodation matching platform. Visitors read the idea, pick one of two entry cards (find your match as a seeker, or enter the partner portal for owners and staff), and watch a 30-second animated walkthrough of a seeker going from profile to a matched home. Warm, light lifestyle-tech look with an illustrated collage of living spaces and people.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm lifestyle-tech landing: welcoming, premium, simple
+   IDEA a lifestyle magazine spread where each home is shown with the life lived in it, stamped with a match score
+   PICTURE illustrated collage: a calm studio, a shared balcony at dusk, a street with bus stop and café, plus a floating 88% match card
+   COLOUR warm white ground, apricot warm fields, LifeMatch green for match and action, deep ink
+   TYPE Mukta 800 display + Mukta text, same as the app
+   LAYOUT nav; hero text left, collage right; two entry cards overlapping hero base; walkthrough band; about; contact; footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf4,#15110e);--ink:light-dark(#1f1a16,#f6efe7);--mut:light-dark(#6b6158,#b5aa9f);
+--card:light-dark(#ffffff,#201914);--line:light-dark(#eee2d5,#33281f);
+--acc:light-dark(#15803d,#4ade80);--onacc:light-dark(#ffffff,#06210f);--accbg:light-dark(#e3f4e8,#12301d);
+--warm:light-dark(#f08a3c,#ffa863);--warmbg:light-dark(#fde8d4,#3a2617);--warm2:light-dark(#fbd9b8,#4a301c);
+--sky:light-dark(#cfe5f2,#1e3242);--wall:light-dark(#fff1e2,#2a211a);--skin1:#c98b5e;--skin2:#8d5a3b;--skin3:#e0ad84;
+--shadow:0 10px 30px light-dark(#7a4a2014,#0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 24px;font-weight:700;text-decoration:none;min-height:48px;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.p{background:var(--acc);color:var(--onacc)}
+.btn.o{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-style:normal;font-size:16px}
+.logo span{color:var(--acc)}
+.links{display:flex;gap:4px;align-items:center}
+.links a{text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;color:var(--mut)}
+.links a:hover,.links a.on{color:var(--ink);background:var(--warmbg)}
+.links .btn{color:var(--onacc);margin-left:8px;padding:10px 22px}
+.burger{display:none;border:1.5px solid var(--line);background:var(--card);border-radius:12px;width:46px;height:46px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;border-radius:2px}
+.hero{position:relative;padding:clamp(36px,6vw,80px) 0 150px;background:linear-gradient(180deg,var(--bg),var(--warmbg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--mut);margin-top:22px;max-width:36em}
+.lead+.lead{margin-top:12px;color:var(--ink);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;color:var(--mut);font-size:15px}
+.trust b{color:var(--ink)}
+.scene{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px light-dark(#7a4a2022,#0008))}
+.float{animation:bob 6s ease-in-out infinite}
+.float.d2{animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cards{position:relative;margin-top:-110px;z-index:2}
+.cards .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ecard{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,36px);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;transition:transform .3s,box-shadow .3s}
+.ecard:hover{transform:translateY(-6px);box-shadow:0 22px 50px light-dark(#7a4a2026,#000a)}
+.ecard .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center}
+.ecard.s .ic{background:var(--accbg);color:var(--acc)}
+.ecard.o .ic{background:var(--warmbg);color:var(--warm)}
+.ecard h2{font-size:clamp(28px,3vw,36px);font-weight:800}
+.ecard p{color:var(--mut)}
+.ecard .steps{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px;padding:0;list-style:none}
+.ecard .steps li{font-size:14px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.ecard .btn{align-self:flex-start;margin-top:auto}
+.ecard.o .btn{background:var(--ink);color:var(--bg)}
+.ecard .role{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+.ecard .role div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:14px;color:var(--mut)}
+.ecard .role b{display:block;color:var(--ink);font-size:15px}
+.lock{font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center}
+section.band{padding:clamp(64px,8vw,110px) 0}
+.kicker{color:var(--acc);font-weight:700;font-size:16px;margin-bottom:10px}
+.band h2{font-size:clamp(32px,4vw,48px);font-weight:800}
+.band .lead{margin-top:14px}
+.how{background:var(--ink);color:var(--bg);border-radius:clamp(0px,3vw,40px);margin:0 max(2vw,0px);overflow:hidden;position:relative}
+.how .lead{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.how .kicker{color:var(--warm)}
+.player{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:40px}
+.stage{position:relative;aspect-ratio:1/.86;max-height:600px;border-radius:28px;background:linear-gradient(140deg,var(--warm),#e2603a 60%,#b9406a);overflow:hidden;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#fff3 0,transparent 40%),radial-gradient(circle at 85% 90%,#0002 0,transparent 50%)}
+.phone{position:relative;height:90%;width:auto;aspect-ratio:9/18.5;background:#141110;border-radius:34px;padding:10px;box-shadow:0 30px 60px #0006}
+.screen{position:relative;width:100%;height:100%;background:#fffaf4;border-radius:26px;overflow:hidden;color:#1f1a16;font-size:12px;line-height:1.35}
+.notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:34%;height:16px;background:#141110;border-radius:99px;z-index:3}
+.sc{position:absolute;inset:0;padding:34px 14px 14px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.sc.on{opacity:1;transform:none}
+.sc h4{margin:0;font-size:15px;line-height:1.15;letter-spacing:-.01em}
+.sc .mbtn{background:#15803d;color:#fff;border-radius:99px;padding:7px;text-align:center;font-weight:700;position:relative}
+.sc .fld{border:1px solid #e6dacd;border-radius:9px;padding:6px 8px;background:#fff;color:#6b6158;position:relative;overflow:hidden;white-space:nowrap}
+.sc .fld b{display:inline-block;color:#1f1a16;overflow:hidden;vertical-align:bottom;width:0}
+.sc.on .fld b{animation:type 1.2s steps(14) forwards}
+.sc.on .fld:nth-of-type(2) b{animation-delay:1.3s}
+@keyframes type{to{width:var(--w,9ch)}}
+.opt{display:flex;flex-wrap:wrap;gap:5px}
+.opt span{border:1px solid #e6dacd;border-radius:99px;padding:3px 9px;background:#fff}
+.sc.on .opt .pick{animation:pick .4s 1s forwards}
+.sc.on .opt.b2 .pick{animation-delay:2s}
+@keyframes pick{to{background:#15803d;color:#fff;border-color:#15803d}}
+.radar{position:relative;margin:auto;width:150px;height:150px}
+.radar i{position:absolute;inset:0;border:2px solid #15803d;border-radius:50%;opacity:0}
+.sc.on .radar i{animation:pulse 2.4s infinite}
+.sc.on .radar i:nth-child(2){animation-delay:.8s}.sc.on .radar i:nth-child(3){animation-delay:1.6s}
+@keyframes pulse{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1);opacity:0}}
+.radar b{position:absolute;inset:50px;border-radius:50%;background:#15803d;color:#fff;display:grid;place-items:center;font-size:20px}
+.mcard{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #eee2d5;border-radius:12px;padding:7px;opacity:0;transform:translateX(20px)}
+.sc.on .mcard{animation:in .5s forwards}
+.sc.on .mcard:nth-of-type(2){animation-delay:.5s}.sc.on .mcard:nth-of-type(3){animation-delay:1s}.sc.on .mcard:nth-of-type(4){animation-delay:1.5s}
+@keyframes in{to{opacity:1;transform:none}}
+.mring{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:conic-gradient(#15803d calc(var(--s)*1%),#e8efe9 0);position:relative}
+.mring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+.mring span{position:relative;font-size:12px}
+.bar{height:7px;background:#efe6dc;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#15803d;border-radius:99px;transition:width 1.2s .4s}
+.sc.on .bar i{width:var(--v)}
+.ph{height:90px;border-radius:12px;background:linear-gradient(160deg,#fbd9b8,#cfe5f2)}
+.okc{margin:auto;width:70px;height:70px;border-radius:50%;background:#e3f4e8;color:#15803d;display:grid;place-items:center;font-size:36px;font-weight:800;transform:scale(0)}
+.sc.on .okc{animation:popin .5s .3s forwards}
+@keyframes popin{70%{transform:scale(1.15)}to{transform:scale(1)}}
+.poster{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:14px;background:#0005;border:0;color:#fff;cursor:pointer;transition:opacity .4s}
+.poster .play{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px #0005;transition:transform .2s}
+.poster:hover .play{transform:scale(1.08)}
+.poster span{font-weight:700;font-size:18px}
+.poster.hide{opacity:0;pointer-events:none}
+.prog{position:absolute;left:16px;right:16px;bottom:14px;display:flex;gap:4px;z-index:4}
+.prog i{flex:1;height:4px;border-radius:99px;background:#fff5;overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:#fff}
+.ctrl{position:absolute;top:14px;right:14px;z-index:4;display:flex;gap:6px}
+.ctrl button{width:40px;height:40px;border-radius:50%;border:0;background:#fff3;color:#fff;cursor:pointer;font-weight:800;backdrop-filter:blur(6px)}
+.story{list-style:none;padding:0;margin:0;display:grid;gap:6px;counter-reset:s}
+.story li button{width:100%;text-align:left;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;border-radius:16px;padding:10px 12px;color:color-mix(in srgb,var(--bg) 62%,var(--ink));cursor:pointer;transition:background .25s,color .25s}
+.story li button::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-weight:700}
+.story li button:hover{background:#ffffff10}
+.story li.on button{background:#ffffff14;color:var(--bg)}
+.story li.on button::before{background:var(--warm);border-color:var(--warm);color:#1f1a16}
+.story b{display:block;font-size:17px}
+.story small{font-size:14px;opacity:.8}
+.about .wrap>.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .25s}
+.pill:hover{transform:translateY(-4px)}
+.pill .ic{width:46px;height:46px;border-radius:14px;background:var(--warmbg);color:var(--warm);display:grid;place-items:center;margin-bottom:12px}
+.pill h3{font-size:20px;margin-bottom:6px}
+.pill p{color:var(--mut);font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border-radius:8px;padding:2px 10px}
+.chips span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.cv{color:#2f5fb3;background:#e6edfa}.ce{color:#9a6200;background:#fdf1dc}.cu{color:#6b6158;background:#efe7de}
+.contact{background:var(--warmbg)}
+.contact .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+.info{display:grid;gap:14px;margin-top:24px}
+.info div{display:flex;gap:12px;align-items:center}
+.info .ic{width:44px;height:44px;border-radius:12px;background:var(--card);display:grid;place-items:center;color:var(--warm);flex:none}
+form.cf{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);display:grid;gap:14px}
+.cf label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.cf input,.cf textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px}
+.cf textarea{min-height:110px;resize:vertical}
+.cf .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;min-height:44px}
+.seg input{accent-color:var(--acc);min-height:0}
+footer{padding:48px 0 32px;border-top:1px solid var(--line)}
+footer .g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px}
+footer h4{margin:0 0 10px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none;color:var(--mut)}
+footer a:hover{color:var(--ink)}
+.small{font-size:14px;color:var(--mut)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;transition:transform .3s;z-index:60;max-width:calc(100% - 32px)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:980px){.hero .wrap,.player,.about .wrap>.g,.contact .g{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:130px}footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px 18px}.links.open{display:flex}.links .btn{margin:8px 0 0}.burger{display:block}.cards .wrap{grid-template-columns:minmax(0,1fr)}.ecard .role{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars,.cf .two{grid-template-columns:minmax(0,1fr)}.phone{height:88%}.stage{aspect-ratio:4/5}.how{margin:0;border-radius:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}.sc.on .fld b{width:var(--w,9ch)}.sc.on .mcard{opacity:1;transform:none}.sc.on .okc{transform:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#home"><i>J</i>Jikmis <span>LifeMatch</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+    <div class="links" id="links">
+      <a href="#home" class="on">Home</a>
+      <a href="#how">How It Works</a>
+      <a href="#about">About LifeMatch</a>
+      <a href="#contact">Contact</a>
+      <a class="btn p" href="app.html#login">Login</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Find a Place That Matches Your <em>Lifestyle.</em></h1>
+      <p class="lead">Finding the right place to live is more than choosing a room. It’s about finding a place that matches your lifestyle, preferences, personality, and daily needs.</p>
+      <p class="lead">Jikmis LifeMatch helps people discover accommodation that fits the way they want to live.</p>
+      <div class="cta"><a class="btn p" href="app.html#join">Explore Your Match →</a><a class="btn o" href="#how">▶ See how it works</a></div>
+      <div class="trust"><span><b>0–100%</b> match score that explains itself</span><span><b>Verified</b> listing facts</span><span><b>Stays, rentals &amp; homes</b></span></div>
+    </div>
+    <svg class="scene" viewBox="0 0 640 540" role="img" aria-label="Illustration: a person working in a sunny studio, two friends on a balcony at dusk, and a street with a bus stop, café and cyclist, with an 88% lifestyle match card">
+      <defs>
+        <clipPath id="cA"><rect x="20" y="10" width="390" height="310" rx="30"/></clipPath>
+        <clipPath id="cB"><rect x="425" y="40" width="200" height="240" rx="26"/></clipPath>
+        <clipPath id="cC"><rect x="190" y="335" width="435" height="190" rx="26"/></clipPath>
+        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a5e"/><stop offset="1" stop-color="#f08a3c"/></linearGradient>
+        <linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f2"/><stop offset="1" stop-color="#fff1e2"/></linearGradient>
+      </defs>
+      <g clip-path="url(#cA)">
+        <rect x="20" y="10" width="390" height="310" fill="var(--wall)"/>
+        <rect x="200" y="40" width="180" height="150" rx="10" fill="url(#day)"/>
+        <path d="M200 160 L245 105 L270 130 L305 82 L345 128 L380 100 V190 H200Z" fill="#ffffff"/>
+        <path d="M200 175 L250 135 L290 165 L330 140 L380 168 V190 H200Z" fill="#9fc3a8"/>
+        <rect x="286" y="40" width="8" height="150" fill="var(--wall)"/><rect x="200" y="112" width="180" height="7" fill="var(--wall)"/>
+        <rect x="190" y="190" width="200" height="12" rx="4" fill="var(--warm2)"/>
+        <rect x="20" y="262" width="390" height="60" fill="var(--warm2)"/>
+        <rect x="60" y="200" width="150" height="62" rx="18" fill="#15803d" opacity=".85"/>
+        <rect x="52" y="218" width="166" height="44" rx="14" fill="#1d9a4c"/>
+        <circle cx="122" cy="148" r="20" fill="var(--skin1)"/>
+        <path d="M102 140 Q122 112 144 140 Q140 128 122 126 Q104 128 102 140Z" fill="#2b211c"/>
+        <path d="M96 222 Q96 172 122 170 Q150 172 150 222Z" fill="#f08a3c"/>
+        <rect x="128" y="196" width="56" height="34" rx="5" fill="#2e2a28"/><rect x="132" y="200" width="48" height="26" rx="3" fill="#cfe5f2"/>
+        <rect x="120" y="228" width="80" height="6" rx="3" fill="#2e2a28"/>
+        <rect x="330" y="214" width="34" height="48" rx="8" fill="#c86b3a"/>
+        <path d="M347 216 C320 190 326 160 347 150 C368 160 374 190 347 216Z" fill="#2f8f55"/><path d="M347 214 C334 196 338 178 347 170" stroke="#1d6b3c" stroke-width="3" fill="none"/>
+        <circle cx="82" cy="70" r="26" fill="#ffd27a" opacity=".55"/>
+        <rect x="60" y="96" width="44" height="58" rx="6" fill="#fff" opacity=".85"/><rect x="66" y="104" width="32" height="40" rx="3" fill="#f2b38a"/>
+      </g>
+      <g clip-path="url(#cB)">
+        <rect x="425" y="40" width="200" height="240" fill="url(#dusk)"/>
+        <circle cx="580" cy="92" r="16" fill="#ffe2b8"/>
+        <path d="M430 76 Q525 112 620 70" stroke="#fff6" stroke-width="2" fill="none"/>
+        <circle cx="455" cy="86" r="4" fill="#ffd27a"/><circle cx="490" cy="98" r="4" fill="#ffd27a"/><circle cx="525" cy="103" r="4" fill="#ffd27a"/><circle cx="560" cy="97" r="4" fill="#ffd27a"/><circle cx="595" cy="84" r="4" fill="#ffd27a"/>
+        <path d="M425 190 L470 160 L500 176 L545 140 L590 168 L625 150 V280 H425Z" fill="#2a1f3d" opacity=".55"/>
+        <circle cx="490" cy="170" r="15" fill="var(--skin2)"/><path d="M475 166 Q490 146 506 166 Q500 156 490 156 Q480 156 475 166Z" fill="#1b1512"/>
+        <path d="M468 240 Q468 192 490 190 Q514 192 514 240Z" fill="#15803d"/>
+        <circle cx="552" cy="176" r="14" fill="var(--skin3)"/><path d="M538 176 Q540 150 566 168 Q562 158 552 158 Q540 160 538 176Z" fill="#5a3522"/>
+        <path d="M530 244 Q530 198 552 196 Q575 198 575 244Z" fill="#f6efe7"/>
+        <rect x="508" y="206" width="12" height="14" rx="3" fill="#fff"/><rect x="532" y="210" width="12" height="14" rx="3" fill="#fff"/>
+        <rect x="425" y="236" width="200" height="8" fill="#1f1a16"/>
+        <g stroke="#1f1a16" stroke-width="4"><line x1="440" y1="244" x2="440" y2="280"/><line x1="470" y1="244" x2="470" y2="280"/><line x1="500" y1="244" x2="500" y2="280"/><line x1="530" y1="244" x2="530" y2="280"/><line x1="560" y1="244" x2="560" y2="280"/><line x1="590" y1="244" x2="590" y2="280"/><line x1="620" y1="244" x2="620" y2="280"/></g>
+      </g>
+      <g clip-path="url(#cC)">
+        <rect x="190" y="335" width="435" height="190" fill="var(--sky)"/>
+        <rect x="200" y="380" width="120" height="110" fill="#f2b38a"/><rect x="200" y="380" width="120" height="22" fill="#c8102e" opacity=".85"/>
+        <path d="M196 402 h128 l-8 20 h-112z" fill="#fff" opacity=".9"/><path d="M196 402 h16 l-4 20 h-8z M228 402 h16 l-4 20 h-8z M260 402 h16 l-4 20 h-8z M292 402 h16 l-4 20 h-8z" fill="#f08a3c"/>
+        <text x="260" y="396" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="13" fill="#fff">CAFÉ</text>
+        <rect x="335" y="360" width="110" height="130" fill="#e7d9c8"/><rect x="335" y="360" width="110" height="24" fill="#1f1a16"/>
+        <text x="390" y="377" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="13" fill="#4ade80">GYM</text>
+        <rect x="350" y="398" width="34" height="30" fill="#cfe5f2"/><rect x="396" y="398" width="34" height="30" fill="#cfe5f2"/>
+        <rect x="190" y="490" width="435" height="35" fill="#a99f94"/><rect x="190" y="486" width="435" height="6" fill="#d8cfc4"/>
+        <path d="M200 508 h40 M270 508 h40 M340 508 h40 M410 508 h40 M480 508 h40 M550 508 h40" stroke="#fff" stroke-width="4"/>
+        <rect x="470" y="400" width="6" height="88" fill="#1f1a16"/><rect x="455" y="392" width="40" height="26" rx="6" fill="#0b3d91"/>
+        <text x="475" y="410" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="12" fill="#fff">BUS</text>
+        <rect x="490" y="446" width="120" height="44" rx="10" fill="#15803d"/><rect x="498" y="452" width="22" height="18" rx="3" fill="#cfe5f2"/><rect x="526" y="452" width="22" height="18" rx="3" fill="#cfe5f2"/><rect x="554" y="452" width="22" height="18" rx="3" fill="#cfe5f2"/><rect x="582" y="452" width="20" height="18" rx="3" fill="#cfe5f2"/>
+        <circle cx="515" cy="492" r="8" fill="#1f1a16"/><circle cx="590" cy="492" r="8" fill="#1f1a16"/>
+      </g>
+      <g class="float">
+        <rect x="18" y="345" width="160" height="170" rx="24" fill="var(--card)"/>
+        <circle cx="98" cy="415" r="42" fill="none" stroke="var(--accbg)" stroke-width="10"/>
+        <circle cx="98" cy="415" r="42" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="232 264" transform="rotate(-90 98 415)"/>
+        <text x="98" y="425" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="28" fill="var(--ink)">88%</text>
+        <text x="98" y="485" text-anchor="middle" font-family="Mukta" font-weight="700" font-size="15" fill="var(--ink)">Lifestyle match</text>
+        <text x="98" y="502" text-anchor="middle" font-family="Mukta" font-size="12" fill="var(--mut)">12 min to campus</text>
+      </g>
+      <g class="float d2">
+        <rect x="300" y="290" width="150" height="40" rx="20" fill="var(--card)"/>
+        <circle cx="322" cy="310" r="9" fill="var(--acc)"/><path d="M317 310 l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/>
+        <text x="338" y="315" font-family="Mukta" font-weight="700" font-size="14" fill="var(--ink)">Quiet · Gym 300 m</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="cards" aria-label="Choose how to start">
+  <div class="wrap">
+    <article class="ecard s">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><path d="M9 10l2 2 4-4"/></svg></div>
+      <h2>Find Your Match</h2>
+      <p>Looking for a place to live? Tell us about your lifestyle, preferences, budget, and living expectations. Discover properties that match your needs.</p>
+      <ul class="steps"><li>Create a profile</li><li>Answer lifestyle questions</li><li>See your matches</li><li>Compare</li><li>Contact owners</li></ul>
+      <a class="btn p" href="app.html#join">Explore Your Match →</a>
+    </article>
+    <article class="ecard o">
+      <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></div>
+      <h2>Manage Your Property</h2>
+      <p>Are you a property owner or part of the LifeMatch team? Access the platform to manage properties, listings, operations, and users.</p>
+      <div class="role" aria-label="Who uses the portal"><div><b>Owner</b>Listings &amp; leads</div><div><b>Operator</b>Branches</div><div><b>Staff</b>Daily tasks</div><div><b>Admin</b>Verification</div></div>
+      <div class="row" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:auto"><a class="btn" href="app.html#portal" style="margin-top:0">Enter Portal →</a><span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure login · your role decides your dashboard</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="how band">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Your Lifestyle. Your Preferences. Your Match.</h2>
+      <p class="lead">See how Jikmis LifeMatch makes finding the right place easier.</p>
+      <div class="player">
+        <div class="stage" id="stage">
+          <div class="phone"><div class="screen"><div class="notch"></div>
+            <div class="sc" data-i="0"><span style="font-weight:800;color:#15803d">Jikmis LifeMatch</span><div class="ph" style="height:110px"></div><h4>Find a place that matches your lifestyle.</h4><p style="color:#6b6158">Homes and stays scored on how you live.</p><div class="mbtn" style="margin-top:auto">Explore Your Match</div></div>
+            <div class="sc" data-i="1"><h4>Create your profile</h4><div class="fld">Name <b style="--w:5ch">Asha</b></div><div class="fld">Phone <b style="--w:11ch">98XXXXXXXX</b></div><div class="fld">Studying at <b style="--w:9ch">Pulchowk</b></div><div class="mbtn" style="margin-top:auto">Continue</div></div>
+            <div class="sc" data-i="2"><h4>A few lifestyle questions</h4><p>Your daily rhythm?</p><div class="opt"><span class="pick">Early riser</span><span>Flexible</span><span>Night owl</span></div><p>Home vibe?</p><div class="opt b2"><span class="pick">Quiet &amp; calm</span><span>Balanced</span><span>Social</span></div><p>Must-haves</p><div class="opt"><span class="pick">Gym</span><span class="pick">Bus stop</span><span>Parking</span></div><p style="color:#6b6158">Budget ≤ NPR 22,000 · ≤ 30 min</p></div>
+            <div class="sc" data-i="3"><h4>Analysing your preferences…</h4><div class="radar"><i></i><i></i><i></i><b>✦</b></div><p style="text-align:center;color:#6b6158">Commute times · budget · nearby gyms, shops and bus stops · verified facts</p></div>
+            <div class="sc" data-i="4"><h4>Your matches</h4><div class="mcard"><div class="mring" style="--s:88"><span>88</span></div><div><b>Room 2, Patan</b><br>15 min · gym 300 m</div></div><div class="mcard"><div class="mring" style="--s:81"><span>81</span></div><div><b>Studio, Jhamsikhel</b><br>20 min · cafés</div></div><div class="mcard"><div class="mring" style="--s:72"><span>72</span></div><div><b>Room 4, Thamel</b><br>35 min · low rent</div></div></div>
+            <div class="sc" data-i="5"><div class="ph"></div><h4>Room 2, Patan · 88%</h4><p>Commute</p><div class="bar"><i style="--v:100%"></i></div><p>Budget</p><div class="bar"><i style="--v:72%"></i></div><p>Gym nearby</p><div class="bar"><i style="--v:95%"></i></div><p style="color:#15803d">✓ Bus stop 200 m · ✓ Quiet street</p></div>
+            <div class="sc" data-i="6"><h4>Request a visit</h4><div class="okc">✓</div><p style="text-align:center"><b>Request sent</b><br>The owner will confirm Saturday, 11:00.</p><div class="mbtn" style="background:#1f1a16">Message owner</div></div>
+          </div></div>
+          <div class="ctrl"><button id="pp" aria-label="Pause">❚❚</button><button id="rs" aria-label="Restart">↺</button></div>
+          <div class="prog" id="prog"></div>
+          <button class="poster" id="poster" aria-label="Play the 30-second walkthrough"><span class="play"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#1f1a16"/></svg></span><span>Watch the 30-second walkthrough</span></button>
+        </div>
+        <ol class="story" id="story"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap"><div class="g">
+    <div>
+      <p class="kicker">About LifeMatch</p>
+      <h2>Matched to how you live, not just where there’s a room.</h2>
+      <p class="lead">Jikmis LifeMatch looks at your commute, budget, routine and the places you need nearby, then explains every match in plain words. Owners and the Jikmis team run their homes on the same platform, so what you see is live and bookable.</p>
+      <div class="chips" aria-label="How listing facts are labelled"><span class="cv">Verified</span><span class="ce">Estimated</span><span class="cu">Unknown</span></div>
+      <p class="small" style="margin-top:8px">Every listing fact is labelled, so you always know what has been checked.</p>
+    </div>
+    <div class="pillars">
+      <div class="pill"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Your day, measured</h3><p>Travel time to work or campus, by bus, bike, foot or car, is part of every score.</p></div>
+      <div class="pill"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Scores that explain</h3><p>A 0–100% match with the reasons for and against, line by line.</p></div>
+      <div class="pill"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Fair by design</h3><p>No scoring on religion, caste, ethnicity or gender. Paid promotion never changes a score.</p></div>
+      <div class="pill"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg></div><h3>One home for owners</h3><p>Listings, bookings, cleaning and reports for every branch and landlord in one place.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap"><div class="g">
+    <div>
+      <p class="kicker">Contact</p>
+      <h2>Questions, partnerships or listing a property?</h2>
+      <p class="lead">Send us a note and the LifeMatch team will get back to you within one working day.</p>
+      <div class="info">
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span>hello@jikmis.com</span></div>
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>+977 1-555 0100</span></div>
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Boudha · Thamel · Patan, Kathmandu</span></div>
+      </div>
+      <p class="small" style="margin-top:14px">Sample contact details.</p>
+    </div>
+    <form class="cf" id="cf">
+      <div class="seg" role="radiogroup" aria-label="I am"><label><input type="radio" name="who" value="Looking for a place" checked> Looking for a place</label><label><input type="radio" name="who" value="Property owner"> Property owner</label><label><input type="radio" name="who" value="Other"> Other</label></div>
+      <div class="two"><label>Name<input id="c-name" required autocomplete="name"></label><label>Email or phone<input id="c-mail" required autocomplete="email"></label></div>
+      <label>Message<textarea id="c-msg" required></textarea></label>
+      <button class="btn p" style="justify-self:start">Send message</button>
+    </form>
+  </div></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="g">
+      <div><a class="logo" href="#home" style="margin-bottom:10px"><i>J</i>Jikmis <span>LifeMatch</span></a><p class="small" style="max-width:30em">Connecting people with homes and stays based on how they actually live.</p></div>
+      <div><h4>Seekers</h4><ul><li><a href="app.html#join">Explore your match</a></li><li><a href="#how">How it works</a></li><li><a href="app.html#login">Login</a></li></ul></div>
+      <div><h4>Property partners</h4><ul><li><a href="app.html#portal">Enter portal</a></li><li><a href="#contact">List a property</a></li></ul></div>
+      <div><h4>LifeMatch</h4><ul><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#about">Privacy &amp; fairness</a></li></ul></div>
+    </div>
+    <p class="small" style="margin-top:32px">© 2026 Jikmis LifeMatch · Prototype</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STEPS=[['Visit LifeMatch','A seeker lands on the site'],['Create a profile','Name, contact and where they study or work'],['Answer lifestyle questions','Rhythm, home vibe, must-haves, budget'],['LifeMatch analyses','Commute, nearby places, verified facts'],['See matches','Homes ranked 0–100% with reasons'],['Explore a home','Score broken down line by line'],['Contact or request','Message the owner or request a visit']];
+const DUR=4000;
+const scenes=[...document.querySelectorAll('.sc')];
+$('#story').innerHTML=STEPS.map(([a,b],i)=>`<li data-i="${i}"><button type="button" data-go="${i}"><span><b>${a}</b><small>${b}</small></span></button></li>`).join('');
+$('#prog').innerHTML=STEPS.map(()=>'<i><b></b></i>').join('');
+const bars=[...document.querySelectorAll('#prog b')],items=[...document.querySelectorAll('#story li')];
+let cur=0,playing=false,t0=0,elapsed=0,raf=0;
+function show(i){cur=i;scenes.forEach((s,j)=>{s.classList.toggle('on',j==i);if(j==i){s.querySelectorAll('*').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''})}});items.forEach((l,j)=>l.classList.toggle('on',j==i));bars.forEach((b,j)=>b.style.width=j<i?'100%':'0%')}
+function tick(now){if(!playing)return;const p=Math.min(1,(elapsed+now-t0)/DUR);bars[cur].style.width=p*100+'%';if(p>=1){if(cur<STEPS.length-1){elapsed=0;t0=now;show(cur+1)}else{playing=false;$('#pp').textContent='▶';$('#pp').setAttribute('aria-label','Play');return}}raf=requestAnimationFrame(tick)}
+function play(){if(cur==STEPS.length-1&&bars[cur].style.width=='100%'){show(0);elapsed=0}playing=true;t0=performance.now();$('#pp').textContent='❚❚';$('#pp').setAttribute('aria-label','Pause');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function pause(){if(!playing)return;playing=false;elapsed+=performance.now()-t0;cancelAnimationFrame(raf);$('#pp').textContent='▶';$('#pp').setAttribute('aria-label','Play')}
+show(0);
+$('#poster').addEventListener('click',()=>{$('#poster').classList.add('hide');show(0);elapsed=0;play()});
+$('#pp').addEventListener('click',()=>playing?pause():play());
+$('#rs').addEventListener('click',()=>{$('#poster').classList.add('hide');show(0);elapsed=0;play()});
+$('#story').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;$('#poster').classList.add('hide');show(+b.dataset.go);elapsed=0;play()});
+const io=new IntersectionObserver(es=>{for(const e of es)if(!e.isIntersecting)pause()},{threshold:.2});io.observe($('#stage'));
+const burger=$('#burger'),links=$('#links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+const secs=['home','how','about','contact'].map(id=>document.getElementById(id));
+const navIo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.querySelectorAll('.links a[href^="#"]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>navIo.observe(s));
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),3000)};
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const n=$('#c-name').value.trim();toast(`Thanks${n?', '+n.split(' ')[0]:''} — this prototype doesn’t send messages yet.`);e.target.reset()});
+}
+</script>
+</body>
+</html>

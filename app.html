@@ -2,79 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jikmis LifeMatch Prototype</title>
-<meta name="claude:search" content="A clickable UI prototype for a lifestyle-first home and stay platform, in English or Nepali. Sign in, then switch between seeker, owner, operator, staff and admin views: rank listings by an explainable match score on a valley map, book and pay in steps, compare total cost and commute time, chat with an assistant, handle matched leads, track branch occupancy, tick off cleaning tasks and verify listing facts. Green and white with a stylised map.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jikmis LifeMatch App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&family=Mukta:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-/* VOICE everyday product: a shipped app, calm and trustworthy
-   IDEA a property app whose every listing carries a match score that explains itself
-   PICTURE stylised Kathmandu valley map with scored pins on top; score rings and breakdown bars
-   COLOUR white ground, green for match and actions, blue verified, amber estimated, grey unknown, crimson for downsides
-   TYPE Mukta 800 display + Mukta text (covers Devanagari for Nepali)
-   LAYOUT top bar with role + language switch; discover = map band + top pick, then sliders | big result cards */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#141a17,#ecf1ee);--mut:light-dark(#59635e,#a0aba5);
---sur:light-dark(#f3f6f4,#18201c);--sur2:light-dark(#e7ece9,#222c27);--line:light-dark(#dce3df,#2b3631);
---acc:light-dark(#15803d,#4ade80);--onacc:light-dark(#ffffff,#06210f);--accbg:light-dark(#e3f4e8,#12301d);
---bad:light-dark(#c8102e,#ff6b7a);--blue:light-dark(#0b3d91,#86a8ff);--bluebg:light-dark(#e6edfa,#18233d);
---amb:light-dark(#9a6200,#f0b44c);--ambbg:light-dark(#fdf1dc,#33280f);
---land:light-dark(#f1f3ea,#18201c);--road:light-dark(#d6d2c2,#36403a);--river:light-dark(#a9cde6,#24435a);--hill:light-dark(#dfe8d6,#1f2a22)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(28px,4vw,40px);font-weight:800}
-h2{font-size:22px;font-weight:700}
-h3{font-size:18px;font-weight:700}
-p{margin:0}
-.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(3vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;margin-right:auto}
-.logo i{width:32px;height:32px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-style:normal;font-size:15px}
-.logo span{color:var(--acc)}
-.roles{display:flex;gap:4px;background:var(--sur);padding:4px;border-radius:12px;flex-wrap:wrap}
-.roles button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:600;min-height:40px;color:var(--mut)}
-.roles button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px #0002}
-.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.lang button{border:0;background:none;padding:6px 12px;min-height:40px;font-weight:600;color:var(--mut)}
-.lang button.on{background:var(--ink);color:var(--bg)}
-.me{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
-.av{width:36px;height:36px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:800}
-.tabs{display:flex;gap:4px;padding:0 max(3vw,16px);overflow-x:auto}
-.tabs button{flex:none;border:0;background:none;padding:10px 12px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
-.tabs button.on{color:var(--ink);border-color:var(--acc)}
-main{padding:24px max(3vw,16px) 64px;max-width:1320px;margin:0 auto}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+/* Parts used on PC and phone. Colours, menus and frame are in style.css */
+main h2{font-size:22px}
+main h3{font-size:18px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .sub{color:var(--mut);margin-top:6px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel{background:var(--sur);border-radius:16px;padding:20px}
-.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 16px;font-weight:600;min-height:44px}
+.card,.panel{background:var(--card);border-radius:26px;padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:99px;background:#fff;font-weight:500;text-decoration:none}
 .btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-.btn.b{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b1020)}
+.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.w{width:100%}
-.btn:hover{filter:brightness(.96)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:hover{border-color:var(--ink)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sur2);border:0;border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap;min-height:32px}
+.lang{display:flex;border-radius:99px;overflow:hidden;background:var(--sur)}
+.lang button{border:0;background:none;padding:0 13px;min-height:40px;color:var(--mut);font-size:14px}
+.lang button.on{background:var(--acc);color:var(--onacc);border-radius:99px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:3px 13px;border:0;border-radius:99px;background:var(--sur2);font-size:14px;white-space:nowrap}
+.pro{color:var(--good)}.con{color:var(--bad)}.unk{color:var(--mut)}
+.price{font-weight:600;color:var(--brown)}
+.price small{font-weight:400;font-size:.85em;color:var(--mut)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;white-space:nowrap}
 .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .v{color:var(--blue);background:var(--bluebg)}.e{color:var(--amb);background:var(--ambbg)}.u{color:var(--mut);background:var(--sur2)}.ok{color:var(--acc);background:var(--accbg)}
-.mapband{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
 .fig{position:relative;min-height:340px;border-radius:16px;overflow:hidden;background:var(--land);border:1px solid var(--line)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:600 12px Mukta,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
+.fig text{font:600 12px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
 .fig .leg{position:absolute;right:12px;top:10px;background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--mut)}
 .pin{cursor:pointer}
-.pick{display:flex;flex-direction:column;gap:14px;background:var(--accbg);border-radius:16px;padding:22px}
-.pick .lbl{color:var(--acc);font-weight:700}
-.pick .row.end{margin-top:auto}
-.disc{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
 .sl{margin:14px 0}
 .sl label{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
 .sl label b{color:var(--mut);font-weight:500}
@@ -82,26 +43,16 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .toggle{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
 .toggle input{width:20px;height:20px;accent-color:var(--blue);flex:none}
 .list{display:grid;gap:14px}
-.item{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:20px;width:100%}
-.item:hover,.item.hl{border-color:var(--acc)}
-.thumb{width:110px;height:84px;border-radius:12px;overflow:hidden}
-.thumb svg{width:100%;height:100%;display:block}
 .ring{position:relative;width:64px;height:64px;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:800}
 .ring.md{width:84px;height:84px}.ring.md b{font-size:26px}
 .ring.big{width:120px;height:120px}.ring.big b{font-size:36px}
-.item h3{font-size:20px}
-.item h3 span{color:var(--mut);font-weight:500;font-size:16px}
 .meta{color:var(--mut);font-size:15px;margin:3px 0 8px}
-.price{font-weight:700;white-space:nowrap;color:var(--ink)}
 .why{font-size:15px;display:flex;gap:6px 14px;flex-wrap:wrap}
-.pro{color:var(--acc)}.con{color:var(--bad)}.unk{color:var(--mut)}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 .det{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
-.photo{height:200px;border-radius:16px;margin-bottom:18px;overflow:hidden}
-.photo svg{width:100%;height:100%;display:block}
 .crit{display:grid;grid-template-columns:140px minmax(0,1fr) 44px auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .track{height:10px;background:var(--sur2);border-radius:99px;overflow:hidden}
 .track i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
@@ -114,17 +65,11 @@ th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--mut);font-weight:600;font-size:14px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll{overflow-x:auto}
-.win{background:var(--accbg);color:var(--acc);font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
-.kpi{background:var(--sur);border-radius:16px;padding:16px}
-.kpi b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1}
 .kpi span{color:var(--mut);font-size:14px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .hbar{display:grid;grid-template-columns:90px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
 .chat{display:grid;gap:12px;max-width:760px}
-.msg{padding:12px 16px;border-radius:16px;max-width:85%}
-.msg.mine{background:var(--acc);color:var(--onacc);justify-self:end;border-bottom-right-radius:4px}
-.msg.ai{background:var(--sur);border-bottom-left-radius:4px}
 .msg ol{margin:8px 0;padding-left:20px}
 .tool{font-size:13px;color:var(--mut);font-family:ui-monospace,monospace}
 .composer{display:flex;gap:10px;margin-top:16px;max-width:760px}
@@ -135,31 +80,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .seg button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:600}
 .seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .form{max-width:640px}
-.task{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer}
 .task input{width:22px;height:22px;accent-color:var(--acc);flex:none}
 .task.done h3{text-decoration:line-through;color:var(--mut)}
 .task .tag{margin-left:auto}
-.lead{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
-.login{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.login .art{background:var(--acc);color:var(--onacc);padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:24px}
-.login .art h1{font-size:clamp(34px,4.6vw,52px);max-width:14ch}
-.login .art p{font-size:18px;max-width:40ch;opacity:.92}
-.login .mini{flex:1;min-height:260px;border-radius:18px;overflow:hidden;position:relative;background:var(--land)}
-.login .mini svg{position:absolute;inset:0;width:100%;height:100%}
-.login .mini text{font:600 12px Mukta,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px}
-.login .formside{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto}
 .or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px;margin:18px 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .rolepick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:18px}
 .rolepick button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;min-height:56px}
 .rolepick button b{display:block}
 .rolepick button span{font-size:13px;color:var(--mut)}
-.rolepick button.on{border-color:var(--acc);background:var(--accbg)}
-.back{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
-.back:hover{color:var(--ink)}
 .rolechip{background:var(--accbg);color:var(--acc);font-weight:700;border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
 .rolegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
-.rolegrid div{background:color-mix(in srgb,var(--onacc) 14%,transparent);border-radius:14px;padding:14px}
 .rolegrid b{display:block;font-size:17px}.rolegrid span{font-size:14px;opacity:.9}
 .demo{margin-top:16px;padding:12px;border:1px dashed var(--line);border-radius:12px}
 .demo .chip{cursor:pointer;font-size:13px}
@@ -167,12 +98,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .jprog li{display:flex;align-items:center;gap:12px;font-weight:600;opacity:.65}
 .jprog li span{width:32px;height:32px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:14px;flex:none}
 .jprog li.on,.jprog li.done{opacity:1}
-.jprog li.on span{background:var(--onacc);color:var(--acc);border-color:var(--onacc)}
 .checks p{opacity:0;animation:chk .4s forwards;font-size:18px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--acc)}
 @keyframes chk{to{opacity:1}}
 .formside a{color:var(--acc)}
-.ov{position:fixed;inset:0;background:#0008;z-index:40;display:grid;place-items:center;padding:16px}
-.modal{background:var(--bg);border-radius:18px;width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:24px}
 .steps{display:flex;gap:8px;margin:14px 0 20px}
 .steps span{flex:1;height:6px;border-radius:99px;background:var(--sur2)}
 .steps span.on{background:var(--acc)}
@@ -180,29 +108,230 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pay button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left;min-height:64px}
 .pay button b{display:block}
 .pay button span{font-size:13px;color:var(--mut)}
-.pay button.on{border-color:var(--acc);background:var(--accbg)}
 .done{display:grid;place-items:center;text-align:center;gap:10px;padding:10px 0}
 .tick{width:72px;height:72px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-size:38px;font-weight:800}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:60;max-width:calc(100% - 32px)}
-.toast.show{transform:translateX(-50%) translateY(0)}
 .sample{font-size:13px;color:var(--mut)}
-@media(max-width:1000px){.mapband{grid-template-columns:minmax(0,1fr)}.disc{grid-template-columns:minmax(0,1fr)}.sls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 20px}.sl{margin:8px 0}}
-@media(max-width:760px){.det,.g2,.login{grid-template-columns:minmax(0,1fr)}.login .mini{min-height:200px}.item{grid-template-columns:76px minmax(0,1fr);padding:16px}.item .thumb{display:none}.ring.md{width:76px;height:76px}.crit{grid-template-columns:110px minmax(0,1fr) 36px}.crit .badge{grid-column:2/-1;justify-self:start}.hero{grid-template-columns:minmax(0,1fr)}.roles{width:100%}.roles button{flex:1;padding:8px 6px}.me span{display:none}.fig{min-height:280px}.pay{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.checks p{opacity:1;animation:none}}
+/* Home cards */
+.home{position:relative;background:var(--card);border-radius:26px;padding:12px}
+.home-photo{position:relative;height:200px;cursor:pointer}
+.home-photo img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.home .match{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:5px;padding:4px 11px;border-radius:12px;background:var(--acc);color:#fff;font-size:14px}
+.match .ico,.stars .ico{color:var(--star,#e8b46a);font-size:11px}
+.heart{width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.82);color:var(--ink);font-size:14px}
+.home .heart{position:absolute;right:10px;top:10px}
+.heart.on{color:var(--bad)}
+.home .txt,.small .txt{display:block;width:100%;border:0;background:none;text-align:left}
+.home .txt{padding:14px 8px 6px}
+.home .meta,.small .meta{display:flex;align-items:center;gap:5px;margin:4px 0 6px;font-size:14px}
+.meta .ico{font-size:12px;color:var(--brown)}
+.home .why{font-size:14px;margin-top:8px}
+.small{position:relative;display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:12px;margin-bottom:14px;box-shadow:var(--shadow)}
+.small .pic{flex:0 0 84px;height:84px;cursor:pointer}
+.small .pic img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.small .txt{flex:1;padding:0}
+.small .side{display:grid;justify-items:end;gap:12px}
+.small .heart{background:var(--acc);color:#fff;border-radius:11px;width:34px;height:34px}
+.stars{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600}
+.tagdark{position:absolute;right:12px;bottom:12px;padding:4px 10px;border-radius:8px;background:var(--acc);color:var(--onacc);font-size:11.5px}
+.empty{display:flex;align-items:center;gap:14px;color:var(--mut);background:var(--card);border-radius:20px;padding:22px}
+.photos{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:20px}
+.photos img{width:100%;height:300px;object-fit:cover;border-radius:26px}
+.photo{height:130px;margin-bottom:12px}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.kpi{background:var(--card);border-radius:26px;padding:20px}
+.kpi b{display:block;font:400 38px/1.1 var(--head)}
+.lead{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border-radius:26px;padding:20px;margin-bottom:14px}
+.task{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:12px;cursor:pointer}
+.msg{padding:12px 18px;border-radius:22px;max-width:85%}
+.msg.mine{background:var(--acc);color:var(--onacc);justify-self:end}
+.msg.ai{background:var(--card)}
+.win{color:var(--good);font-weight:700}
+.back{color:var(--mut);text-decoration:none;font-size:15px}
+.rolepick button.on,.pay button.on{border-color:var(--acc);background:var(--accbg)}
+.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(20,18,14,.5)}
+.modal{width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#fff;border-radius:28px;padding:26px}
+
+/* PC: image 3 */
+@media(min-width:1100px){
+ .frame{min-height:calc(100vh - 68*var(--u))}
+ .wash{position:absolute;inset:0 0 auto;height:100vh;border-radius:inherit;background:linear-gradient(rgba(240,232,224,.7),#ebe3da 85%),var(--photo) center/cover}
+ .menu .lang{margin-left:auto}
+ .pillmenu button{padding:0 calc(17*var(--u))}
+ .body{position:relative;display:grid;grid-template-columns:calc(93*var(--u)) minmax(0,1fr)}
+ .rail{align-self:start;margin-top:calc(26*var(--u))}
+ .rail .group{margin:6px 0}
+ .rail .face{display:grid;place-items:center;background:var(--accbg);font-size:18px}
+ .app main{padding:calc(24*var(--u)) calc(30*var(--u)) 50px calc(28*var(--u))}
+ main h1{font-size:calc(36*var(--u))}
+ .mapband{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin-bottom:20px}
+ .pick{display:flex;gap:20px;background:var(--glass);border-radius:34px;padding:14px}
+ .pick .pic{position:relative;flex:0 0 44%;cursor:pointer}
+ .pick .pic img{width:100%;height:100%;object-fit:cover;border-radius:24px;position:absolute}
+ .pick .pic b{position:absolute;left:12px;top:12px;padding:4px 12px;border-radius:99px;background:rgba(244,238,232,.88);font-size:13px;font-weight:500}
+ .pick .txt{flex:1;display:flex;flex-direction:column;gap:14px;padding:12px 10px 8px 0}
+ .pick .txt>.row:first-child{flex-wrap:nowrap}
+ .pick .why{flex-direction:column;gap:3px}
+ .pick .end{margin-top:auto}
+ .fig{border-radius:34px!important;border:0!important}
+ .disc{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+ .disc .list{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+ .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+ .login{position:relative;min-height:calc(100vh - 68*var(--u));display:grid;grid-template-columns:1.1fr 1fr;margin:calc(34*var(--u)) calc(44*var(--u));border-radius:calc(14*var(--u));overflow:hidden;background:linear-gradient(90deg,rgba(243,234,226,.75),rgba(243,234,226,.1)),var(--photo) 45% center/cover;box-shadow:0 26px 70px rgba(40,28,18,.42)}
+ .login .art{padding:calc(30*var(--u)) calc(40*var(--u));display:flex;flex-direction:column;gap:22px}
+ .login .art h1{font-size:calc(50*var(--u));max-width:11ch;margin-top:auto}
+ .login .art>p{max-width:38ch;font-size:17px}
+ .login .jprog,.login .rolegrid{margin:12px 0 auto}
+ .login .art>p:last-child{margin-bottom:auto}
+ .login .formside{align-self:center;margin:24px;padding:36px;border-radius:36px;background:rgba(248,244,239,.94)}
+ .formside h1{font-size:34px}
+}
+.rolegrid div{background:rgba(248,244,239,.8);border-radius:20px;padding:16px}
+.jprog li.on span{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+
+/* Phone: image 2, and image 1 inside .mint */
+@media(max-width:1099px){
+ body{padding-bottom:96px}
+ .page{max-width:560px;margin:0 auto;padding:24px 20px 20px}
+ main h1{font-size:25px;font-weight:600}
+ main h2{font-size:19px;font-weight:600}
+ main h3{font-size:16px;font-weight:600}
+ .page>h2{margin:28px 0 14px}
+ .page>h2+.sub{margin:-10px 0 8px;font-size:13px}
+ .card,.panel,.kpi,.lead,.task{box-shadow:var(--shadow);border-radius:20px}
+ .btn{border-radius:14px}
+ .det,.g2{grid-template-columns:minmax(0,1fr)!important}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .msg.ai{background:var(--sur)}
+ .place{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+ .place>div:first-child{margin-right:auto}
+ .place b{font:600 14px var(--head)}
+ .place p{font-size:13px;color:var(--mut)}
+ .place nav{display:flex;gap:12px;align-items:center}
+ .place nav button{border:0;background:none;color:var(--brown);font-size:17px;min-width:40px;height:44px}
+ .place .av{width:44px;height:44px;border-radius:50%;background:var(--accbg)!important;color:var(--ink)!important;display:grid;place-items:center;font-weight:600}
+ .place .round{width:44px;height:44px;border:0;border-radius:50%;background:var(--sur);display:grid;place-items:center}
+ main h1.big{font-size:clamp(22px,6.4vw,27px);margin-bottom:22px}
+ .search{display:flex;gap:12px}
+ .search label{flex:1;display:flex;align-items:center;gap:12px;height:54px;padding:0 16px;border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+ .search input{flex:1;width:100%;border:0;outline:0;background:none;font-size:16px}
+ .search label:focus-within{outline:2px solid var(--sky)}
+ .search button{width:54px;height:54px;border:0;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:18px}
+ .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+ .cats button{height:72px;padding:0;border:0;border-radius:14px;background:var(--sur);display:grid;place-items:center;align-content:center;gap:6px;font-size:12px}
+ .cats .ico{font-size:17px}
+ .cats .on{background:var(--acc);color:#fff}
+ .foryou{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}
+ .foryou .sub{font-size:13px;margin:2px 0 0}
+ .foryou button{border:0;background:none;color:var(--mut);font-size:13px;padding:8px 0;white-space:nowrap}
+ .cards{display:grid;gap:20px}
+ .cards .home{padding:0;box-shadow:var(--shadow);border-radius:20px}
+ .cards .home-photo{height:180px}
+ .cards .home .txt{display:grid;grid-template-columns:1fr auto;padding:14px 16px 16px;align-items:center}
+ .cards .home .meta{grid-row:2;font-size:12.5px;margin:3px 0 0}
+ .cards .home .price{grid-row:1/3;grid-column:2;font-size:14px;color:var(--ink)}
+ .slide{display:flex;overflow-x:auto;gap:16px;margin:0 -20px;padding:4px 20px 30px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .slide .home{flex:0 0 250px;scroll-snap-align:center;padding:10px}
+ .slide .home-photo{height:210px}
+ .slide .home .txt{display:block;padding:12px 6px 4px}
+ .phead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:-6px 0 20px}
+ .phead h1{font-size:19px!important;text-align:center}
+ .phead button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center start;font-size:18px}
+ .home .heart{background:rgba(20,22,34,.45);color:#fff}
+ .bform{position:fixed;inset:0;z-index:50;overflow:auto;background:#fff;padding:24px max(20px,calc(50vw - 260px)) 20px;display:flex;flex-direction:column}
+ .bform .phead{flex:none}
+ .bform h1{font-weight:600}
+ .small .price small{display:none}
+ .search input::placeholder{font-size:13px}
+ .badge{flex:none}
+ .fig{min-height:0;aspect-ratio:400/210}
+ .fig .leg{display:none}
+ .bform h2{font-size:19px;font-weight:600;margin:28px 0 14px}
+ .boxes{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+ .boxes label{border-radius:16px;box-shadow:var(--shadow);padding:12px 14px}
+ .boxes span{font-size:12px;color:var(--mut)}
+ .boxes input,.boxes select{width:100%;border:0;background:none;font-size:16px;font-weight:500;min-height:30px;padding:0}
+ .total{margin-top:auto;padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+ .total b{display:block;font:600 25px var(--head);color:var(--brown)}
+ .total .btn{min-width:140px;min-height:56px}
+
+ .login .art{padding:22px 24px 0}
+ .login .art h1{font-size:28px;font-weight:600;margin:26px 0 8px}
+ .login .art>p{color:var(--mut)}
+ .login .brand{font:600 13px var(--head);letter-spacing:.12em;text-decoration:none;display:flex;gap:10px}
+ .login .rolegrid{display:none}
+ .login .jprog{display:flex;gap:6px;margin-top:20px;font-size:0}
+ .login .jprog li{flex:1;padding:0;height:4px;border-radius:9px;background:var(--sur2);opacity:1}
+ .login .jprog li span{display:none}
+ .login .jprog .done{background:var(--ink)}
+ .login .jprog .on{background:var(--sky)}
+ .login{max-width:560px;margin:0 auto}
+ .login .formside{padding:24px}
+ .login .formside h1{font-size:22px;font-weight:600}
+ .login .btn{min-height:54px}
+
+ /* image 1 */
+ .mint{position:relative;margin:-24px -20px -116px;padding:0 20px 120px;min-height:100vh;background:linear-gradient(#f2faf6,#e3f4ec 45%,#bfe3d4)}
+ .mhero{position:relative;height:370px;margin:0 -20px -108px}
+ .mhero img{width:100%;height:100%;object-fit:cover}
+ .mhero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(rgba(242,250,246,0),rgba(242,250,246,.82) 62%,#f2faf6);pointer-events:none}
+ .mint .glass{position:absolute;z-index:1;top:20px;left:20px;width:42px;height:42px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(70,72,66,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;font-size:15px}
+ .mint .glass.r{left:auto;right:20px}
+ .mtitle{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .mint .mtitle h1{font-size:27px;font-weight:700;line-height:1.15;max-width:8em}
+ .trend{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;background:#fff;color:var(--acc);font-size:12px;font-weight:600;white-space:nowrap}
+ .where{position:relative;display:flex;align-items:center;gap:7px;margin:8px 0 14px;font-size:14px;color:var(--mut)}
+ .avail{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 16px;border:1px solid #7cc3a6;border-radius:13px;background:#b9e0cf;color:#04674a;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+ .avail select{position:absolute;inset:0;width:100%;opacity:0}
+ .avail:focus-within{outline:2px solid var(--acc)}
+ .pills{display:flex;gap:10px;overflow-x:auto;margin:20px -20px;padding:0 20px;scrollbar-width:none}
+ .pills button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 17px;border:0;border-radius:99px;background:#fff;font-size:13px;font-weight:500}
+ .pills .ico{color:var(--acc)}
+ .mint .card{margin-bottom:22px;padding:20px 18px;border:1px solid var(--line);box-shadow:none;border-radius:20px}
+ .mint .card h2{font-size:16px;margin-bottom:14px}
+ .snap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;color:var(--mut)}
+ .snap i,.acts i{width:38px;height:38px;margin:0 auto 7px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;font-size:13px}
+ .snap b{display:block;font-size:16px;color:var(--ink)}
+ .line{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+ .mint .line h2{font-size:17px;margin:0}
+ .line button,.line span{border:0;background:none;padding:6px 0;color:var(--acc);font-size:13px;font-weight:600}
+ .mint .empty{font-size:14px;padding:18px}
+ .mint .empty .ico{font-size:18px}
+ .days{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+ .days>*{display:grid;place-items:center;align-content:center;height:58px;padding:0;border:1px solid #fff;border-radius:16px;background:rgba(255,255,255,.72);font-size:11px;color:var(--mut)}
+ .days b{font-size:15px;color:var(--ink)}
+ .days .on,.days .on b{background:var(--acc);color:#fff}
+ .round3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .round3 button{border:0;background:none;padding:0;font-size:12px;color:var(--acc);font-weight:500}
+ .round3 img,.round3 .face{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 8px;border-radius:50%;object-fit:cover;background:var(--ink);color:#fff;font-size:20px}
+ .round3 b{display:block;font-size:12.5px;color:var(--ink)}
+ .acts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:13.5px}
+ .acts li{display:flex;align-items:center;gap:12px}
+ .acts i{margin:0;flex:none;width:34px;height:34px}
+ .acts span{margin-left:auto;color:var(--mut);font-size:12px}
+ .mint .fact{border-color:rgba(16,24,43,.08);align-items:center}
+ .boost{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:center}
+ .boost i{width:52px;height:52px;border-radius:50%;background:#c9e8da;color:var(--acc);display:grid;place-items:center;font-size:18px}
+ .mint .boost h2{margin:0;font-size:17px}
+ .boost p{font-size:13px;color:var(--mut)}
+ .boost .btn{grid-column:1/-1;margin-top:14px;min-height:52px;font-weight:600}
+}
+@media(prefers-reduced-motion:reduce){.checks p{opacity:1;animation:none}}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <div id="modal"></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="homes.js"></script>
+<script src="icons.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
-const npr=n=>'NPR '+Math.round(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
 seeker:['Seeker','खोजकर्ता'],owner:['Owner','घरधनी'],operator:['Operator','सञ्चालक'],staff:['Staff','कर्मचारी'],admin:['Admin','प्रशासक'],
-discover:['Discover','खोज्नुहोस्'],detail:['Listing','विवरण'],compare:['Compare','तुलना'],assistant:['Assistant','सहायक'],profile:['My profile','मेरो प्रोफाइल'],
+discover:['Discover','खोज्नुहोस्'],matches:['Matches','मेलहरू'],saved:['Saved','सेभ गरिएका'],
+detail:['Listing','विवरण'],compare:['Compare','तुलना'],assistant:['Assistant','सहायक'],profile:['My profile','मेरो प्रोफाइल'],
 leads:['Matched leads','मिलेका सोधपुछ'],listings:['My listings','मेरा सूचीहरू'],income:['Income','आम्दानी'],dash:['Dashboard','ड्यासबोर्ड'],bookings:['Bookings','बुकिङहरू'],
 tasks:['Today','आज'],report:['Report issue','समस्या रिपोर्ट'],verify:['Verification','प्रमाणीकरण'],
 hDiscover:['Homes ranked for how you live','तपाईंको जीवनशैली अनुसार मिलाइएका घरहरू'],editProfile:['Edit profile','प्रोफाइल सम्पादन'],
@@ -235,34 +364,14 @@ monthly:['Monthly','मासिक'],nightly:['Nightly','रात्रिक�
 next:['Continue to payment','भुक्तानीमा जानुहोस्'],backBtn:['Back','पछाडि'],pay:['Pay','तिर्नुहोस्'],close:['Close','बन्द गर्नुहोस्'],
 confirmed:['Booking confirmed','बुकिङ पक्का भयो'],method:['Payment method','भुक्तानी विधि'],
 nepNote:['Nepali covers menus, headings and buttons. Draft translation — please check.','नेपाली अनुवाद मेनु, शीर्षक र बटनमा मात्र छ। मस्यौदा अनुवाद — कृपया जाँच गर्नुहोस्।']};
-const ROLES={seeker:['discover','detail','compare','assistant','profile'],owner:['leads','listings','income'],operator:['dash','bookings'],staff:['tasks','report'],admin:['verify']};
+const ROLES={seeker:['discover','matches','detail','compare','saved','assistant','profile'],owner:['leads','listings','income'],operator:['dash','bookings'],staff:['tasks','report'],admin:['verify']};
 const RDESC={seeker:['Find & book','खोज र बुक'],owner:['List & earn','सूची र आम्दानी'],operator:['Run branches','शाखा सञ्चालन'],staff:['Daily tasks','दैनिक काम'],admin:['Verify & trust','प्रमाणीकरण']};
-const CRIT=[['budget','Budget fit','v'],['commute','Commute time','e'],['transport','Public transport','e'],['gym','Gym nearby','e'],['shops','Shops & market','e']];
-const L=[
- {id:'patan',name:'Room 2',area:'Patan',owner:'Jikmis Patan',kind:'Jikmis branch',rent:22000,min:15,fare:1200,x:222,y:212,avail:'Free from 1 Jan',hue:0,
-  s:{budget:72,commute:100,transport:90,gym:95,shops:78},sc:{commute:86},
-  pro:['~15 min to college','Bus stop 200 m','Gym 300 m'],con:['NPR 4,000 over target rent'],unk:['Parking'],
-  facts:[['Rent','NPR 22,000 / mo','v'],['Wi-Fi','100 Mbps fibre','v'],['Water','24 h tank','v'],['Furnished','Yes','v'],['Travel to college','~15 min by bus','e'],['Nearest gym','300 m','e'],['Bus stop','200 m','e'],['Parking','Not provided','u']]},
- {id:'jham',name:'Studio',area:'Jhamsikhel',owner:'Landlord · S. Maharjan',kind:'Independent',rent:20500,min:20,fare:1500,x:186,y:222,avail:'Free from 1 Jan',hue:1,
-  s:{budget:85,commute:85,transport:80,gym:60,shops:85},sc:{commute:78},
-  pro:['~20 min to college','Cafés & shops nearby'],con:['Gym 600 m'],unk:['Parking','Water hours'],
-  facts:[['Rent','NPR 20,500 / mo','v'],['Wi-Fi','60 Mbps','v'],['Water','Unknown hours','u'],['Furnished','Partly','v'],['Travel to college','~20 min by bus','e'],['Nearest gym','600 m','e'],['Parking','Unknown','u']]},
- {id:'thamel',name:'Room 4',area:'Thamel',owner:'Jikmis Thamel',kind:'Jikmis branch',rent:17000,min:35,fare:2200,x:178,y:118,avail:'Free now',hue:2,
-  s:{budget:100,commute:40,transport:62,gym:98,shops:95},sc:{commute:52},
-  pro:['Low rent','Gym 150 m','Market on doorstep'],con:['~35 min to college'],unk:[],
-  facts:[['Rent','NPR 17,000 / mo','v'],['Wi-Fi','100 Mbps','v'],['Water','24 h','v'],['Furnished','Yes','v'],['Travel to college','~35 min by bus','e'],['Nearest gym','150 m','e'],['Parking','Bike only','v']]},
- {id:'boudha',name:'Apartment A',area:'Boudha',owner:'Jikmis Boudha',kind:'Jikmis branch',rent:18000,min:55,fare:3500,x:306,y:108,avail:'Free from 15 Jan',hue:3,
-  s:{budget:100,commute:15,transport:77,gym:80,shops:90},sc:{commute:0,transport:38},
-  pro:['Lowest rent','Gym & market nearby'],con:['~55 min each way to college'],unk:[],
-  facts:[['Rent','NPR 18,000 / mo','v'],['Wi-Fi','100 Mbps','v'],['Water','24 h','v'],['Furnished','Yes','v'],['Travel to college','~55 min by bus','e'],['Nearest gym','400 m','e'],['Parking','Yes','v']]},
- {id:'kirtipur',name:'2-bed flat',area:'Kirtipur',owner:'Landlord A',kind:'Independent',rent:15000,min:40,fare:2400,x:104,y:226,avail:'Free now',pending:true,hue:4,
-  s:{budget:100,commute:45,transport:50,gym:20,shops:60},sc:{commute:40},
-  pro:['Cheapest option','Quiet area'],con:['~40 min to college','No gym within 1 km'],unk:['Wi-Fi speed','Water hours'],
-  facts:[['Rent','NPR 15,000 / mo','e'],['Wi-Fi','Unknown','u'],['Water','Unknown','u'],['Furnished','No','e'],['Travel to college','~40 min by bus','e'],['Nearest gym','1.4 km','e']]}
-];
+const CRIT=POINTS;
+const L=HOMES;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const newJoin=()=>({step:1,name:'',id:'',sent:false,stay:'Monthly',target:20000,max:24000,move:'January',dest:'',limit:'30 min',mode:'Bus',work:'Office / campus',rhythm:'Flexible',vibe:'Balanced',must:['Wi-Fi'],top:[]});
-const S={auth:'login',j:newJoin(),user:store.get('lm-user',null),lang:store.get('lm-lang','en'),role:'seeker',tab:'discover',w:store.get('lm-w',{budget:4,commute:5,transport:3,gym:2,shops:1}),scen:false,sel:'patan',cmp:['boudha','patan'],
+const S={auth:'login',j:newJoin(),user:store.get('lm-user',null),lang:store.get('lm-lang','en'),role:'seeker',tab:'discover',w:store.get('lm-w',START_WEIGHTS),scen:false,saved:store.get('lm-saved',[]),stays:store.get('lm-stays',[]),visit:{},listing:'patan',find:'',sort:'all',
+ sel:'patan',cmp:['boudha','patan'],
  login:{step:1,id:''},bk:null,
  profile:store.get('lm-profile',null)||{stay:'Monthly',target:20000,max:24000,dest:'College, Pulchowk (Lalitpur)',limit:30,mode:'Bus',must:['Gym','Bus stop','Wi-Fi']},
  chat:[{mine:1,t:'I study near Pulchowk. Need a room from next month under NPR 22,000, gym nearby, max 30 min by bus.'},{ai:1,list:1,tool:'search_listings() · match_score() · check_availability()'}],
@@ -271,15 +380,14 @@ const S={auth:'login',j:newJoin(),user:store.get('lm-user',null),lang:store.get(
  ver:{patan:'v',jham:'e',kirtipur:'u'}};
 const t=k=>(T[k]||[k,k])[S.lang=='ne'?1:0];
 const val=(l,k)=>S.scen&&l.sc[k]!=null?l.sc[k]:l.s[k];
-const score=l=>{let a=0,b=0;for(const[k]of CRIT){a+=S.w[k]*val(l,k);b+=S.w[k]}return b?Math.round(a/b):0};
+const score=l=>{const s={};for(const[k]of CRIT)s[k]=val(l,k);return matchScore(s,S.w)};
 const ranked=()=>L.map(l=>({...l,sc2:score(l)})).sort((a,b)=>b.sc2-a.sc2);
 const hours=l=>{const m=S.scen&&l.sc.commute!=null&&l.sc.commute<l.s.commute?l.min+(l.s.commute-l.sc.commute)*.4:l.min;return m*2*22/60};
 const ring=(n,sz)=>{const r=16,c=2*Math.PI*r;return`<div class="ring ${sz||''}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--sur2)" stroke-width="4"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c*n/100} ${c}"/></svg><b>${n}</b></div>`};
 const badge=k=>`<span class="badge ${k}">${t(k)}</span>`;
 const lvl=n=>(S.lang=='ne'?['बन्द','कम','कम-मध्यम','मध्यम','मध्यम-उच्च','उच्च']:['Off','Low','Low-med','Medium','Med-high','High'])[n];
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)};
-const HUES=[['#cfe6d6','#15803d'],['#f4e3cf','#b45309'],['#dbe4f6','#0b3d91'],['#f1dada','#a3233a'],['#e6e1f2','#5b4b8a']];
-const house=(h,vb)=>{const[a,b]=HUES[h];return`<svg viewBox="${vb||'0 0 220 168'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="${a}"/><circle cx="180" cy="40" r="18" fill="#fff" opacity=".7"/><path d="M0 130 Q60 105 120 122 T260 115 V200 H0Z" fill="${b}" opacity=".18"/><rect x="45" y="70" width="90" height="80" fill="#fff"/><path d="M38 72 L90 38 L142 72Z" fill="${b}"/><rect x="135" y="92" width="50" height="58" fill="#fff" opacity=".75"/>${[0,1].map(i=>`<rect x="${58+i*38}" y="84" width="22" height="22" fill="${a}" stroke="${b}" stroke-width="2"/>`).join('')}<rect x="80" y="118" width="20" height="32" fill="${b}" opacity=".8"/><rect x="0" y="150" width="400" height="50" fill="${b}" opacity=".12"/></svg>`};
+const photo=(l,n=0)=>`<img src="${l.photos[n]||l.photos[0]}" alt="${l.name}, ${l.area}">`;
 
 function mapSvg(vb,small){
  const r=ranked(),dest=S.scen?{x:262,y:162,n:'Job · Baneshwor'}:{x:226,y:196,n:'College · Pulchowk'};
@@ -293,8 +401,12 @@ function mapSvg(vb,small){
  ${r.map((l,i)=>`<g class="pin" data-open="${l.id}"><ellipse cx="${l.x}" cy="${l.y+16}" rx="7" ry="3" fill="#0003"/><path d="M${l.x} ${l.y+14} C${l.x-14} ${l.y-2} ${l.x-14} ${l.y-22} ${l.x} ${l.y-22} S${l.x+14} ${l.y-2} ${l.x} ${l.y+14}Z" fill="${i==0?'var(--acc)':'var(--bg)'}" stroke="var(--acc)" stroke-width="2"/><text x="${l.x}" y="${l.y-4}" text-anchor="middle" style="fill:${i==0?'var(--onacc)':'var(--ink)'};stroke:none;font-weight:800">${l.sc2}</text><text x="${l.x}" y="${l.y+30}" text-anchor="middle">${l.area}</text></g>`).join('')}
  </svg>`}
 
-const resultsHtml=()=>ranked().map(l=>`<button class="item${l.id==S.sel?' hl':''}" data-open="${l.id}">${ring(l.sc2,'md')}<div><h3>${l.name}, ${l.area} <span>· ${l.kind}</span></h3><div class="meta"><span class="price">${npr(l.rent)}/mo</span> · ~${l.min} min · ${l.avail}${l.pending?' · awaiting verification':''}</div><div class="why">${l.pro.slice(0,2).map(x=>`<span class="pro">✓ ${x}</span>`).join('')}${l.con.slice(0,1).map(x=>`<span class="con">✕ ${x}</span>`).join('')}${l.unk.length?`<span class="unk">${l.unk.length} unknown</span>`:''}</div></div><div class="thumb">${house(l.hue)}</div></button>`).join('');
-const pickHtml=()=>{const l=ranked()[0];return`<span class="lbl">${t('bestPick')}</span><div class="row" style="gap:16px;flex-wrap:nowrap">${ring(l.sc2,'big')}<div><h2>${l.name}, ${l.area}</h2><p class="price" style="margin-top:4px">${npr(l.rent)}/mo · ~${l.min} min</p></div></div><div class="why" style="flex-direction:column;gap:2px">${l.pro.map(x=>`<span class="pro">✓ ${x}</span>`).join('')}${l.con.map(x=>`<span class="con">✕ ${x}</span>`).join('')}</div><div class="row end"><button class="btn" data-open="${l.id}">${t('open')}</button><button class="btn p" data-book="${l.id}">${t('bookPay')}</button></div>`};
+const heart=l=>`<button class="heart${S.saved.includes(l.id)?' on':''}" data-save="${l.id}" aria-label="${S.saved.includes(l.id)?'Remove from saved':'Save this home'}">${icon(S.saved.includes(l.id)?'heartfull':'heart')}</button>`;
+/* One home card, used on PC and phone */
+const homeCard=l=>`<article class="home${l.id==S.sel?' hl':''}"><div class="home-photo" data-open="${l.id}">${photo(l)}<span class="match">${icon('star')}${l.sc2}%</span>${heart(l)}</div>
+<button class="txt" data-open="${l.id}"><h3>${l.name} · ${l.area}</h3><span class="meta">${icon('pin')}${l.pro[0]}</span><span class="price">${npr(l.rent)} <small>/ month</small></span>${isPhone()?'':`<span class="why">${l.con.slice(0,1).map(x=>`<span class="con">✕ ${x}</span>`).join('')}${l.unk.length?`<span class="unk">${l.unk.length} unknown</span>`:''}${l.pending?'<span class="unk">Awaiting verification</span>':''}</span>`}</button></article>`;
+const resultsHtml=()=>ranked().map(homeCard).join('');
+const pickHtml=()=>{const l=ranked()[0];return`<div class="pic" data-open="${l.id}">${photo(l)}<b>${t('bestPick')}</b></div><div class="txt"><div class="row">${ring(l.sc2)}<div><h2>${l.name}, ${l.area}</h2><p class="meta" style="margin:2px 0 0">${npr(l.rent)}/mo · ~${l.min} min</p></div></div><div class="why">${l.pro.map(x=>`<span class="pro">✓ ${x}</span>`).join('')}${l.con.map(x=>`<span class="con">✕ ${x}</span>`).join('')}</div><div class="row end"><button class="btn" data-open="${l.id}">${t('open')}</button><button class="btn p" data-book="${l.id}">${t('bookPay')}</button></div></div>`};
 
 const V={
 discover(){const p=S.profile;return`<div class="head"><div><h1>${t('hDiscover')}</h1><p class="sub">${p.stay} · up to ${npr(p.max)} · ${esc(p.dest)} ≤ ${p.limit} min by ${p.mode.toLowerCase()} · ${p.must.join(', ')}${p.vibe?' · '+esc(p.vibe)+' home':''}</p></div><button class="btn" data-go="profile">${t('editProfile')}</button></div>
@@ -305,8 +417,8 @@ ${CRIT.map(([k])=>`<div class="sl"><label for="w-${k}">${t(k)} <b id="wl-${k}">$
 <p class="note">${t('hardNote')}</p></aside>
 <section class="list" id="results" aria-label="${t('results')}">${resultsHtml()}</section></div>`},
 detail(){const l=L.find(x=>x.id==S.sel),n=score(l),h=hours(l);return`<div class="head"><button class="btn" data-go="discover">${t('back')}</button><div class="row">${L.map(x=>`<button class="chip" data-sel="${x.id}" style="${x.id==l.id?'background:var(--ink);color:var(--bg)':''}">${x.area}</button>`).join('')}</div></div>
-<div class="det"><div><div class="photo">${house(l.hue,'0 0 400 200')}</div>
-<div class="hero">${ring(n,'big')}<div><h1>${l.name}, ${l.area}</h1><p class="sub">${l.owner} · ${npr(l.rent)}/month · ${l.avail}</p><div class="row" style="margin-top:12px"><button class="btn p" data-book="${l.id}">${t('bookPay')}</button><button class="btn" data-act="Visit requested for Saturday 11:00 — the owner will confirm">${t('visit')}</button><button class="btn" data-act="Inquiry sent with your ${n}% match and reasons">${t('inquiry')}</button><button class="btn" data-addcmp="${l.id}">${t('addCmp')}</button></div></div></div>
+<div class="det"><div><div class="photos">${photo(l)}${photo(l,1)}</div>
+<div class="hero">${ring(n,'big')}<div><h1>${l.name}, ${l.area}</h1><p class="sub">${l.owner} · ${npr(l.rent)}/month · ${l.avail}</p><div class="row" style="margin-top:12px"><button class="btn p" data-book="${l.id}">${t('bookPay')}</button><button class="btn" data-act="Visit requested for Saturday 11:00 — the owner will confirm">${t('visit')}</button><button class="btn" data-act="Inquiry sent with your ${n}% match and reasons">${t('inquiry')}</button><button class="btn" data-addcmp="${l.id}">${t('addCmp')}</button>${heart(l)}</div></div></div>
 <div class="card" style="margin-top:20px"><h2>${t('why')} ${n}%</h2><p class="note">Match % = Σ(weight × criterion score) ÷ Σ weights</p>
 ${CRIT.map(([k,lab,src])=>`<div class="crit"><span>${lab} <span class="note">×${S.w[k]}</span></span><div class="track"><i style="width:${val(l,k)}%"></i></div><span class="num">${val(l,k)}</span>${badge(src)}</div>`).join('')}
 <div class="g2" style="margin-top:16px"><div>${l.pro.map(x=>`<p class="pro">✓ ${x}</p>`).join('')}</div><div>${l.con.map(x=>`<p class="con">✕ ${x}</p>`).join('')}${l.unk.length?`<p class="unk">${l.unk.length} fact${l.unk.length>1?'s':''} unknown (${l.unk.join(', ')}) — scored neutral</p>`:''}</div></div></div></div>
@@ -336,7 +448,7 @@ profile(){const p=S.profile,seg=(k,o)=>`<div class="seg">${o.map(x=>`<button typ
 leads(){return`<div class="head"><div><h1>${t('hLeads')}</h1><p class="sub">Inquiries arrive with the seeker’s score and reasons.</p></div><span class="chip">${S.leads.filter(l=>!l.st).length} new</span></div>
 ${S.leads.map((l,i)=>`<div class="lead">${ring(l.score)}<div><h3>${l.who} · ${l.room}</h3><p class="meta">${l.txt}</p>${l.st?`<span class="badge ${l.st=='Declined'?'u':'ok'}">${l.st}</span>`:`<div class="row"><button class="btn p" data-lead="${i}" data-st="Visit accepted">${t('accept')}</button><button class="btn" data-lead="${i}" data-st="Message sent">${t('message')}</button><button class="btn" data-lead="${i}" data-st="Declined">${t('decline')}</button></div>`}</div></div>`).join('')}<p class="sample">Sample leads.</p>`},
 listings(){return`<div class="head"><div><h1>${t('hListings')}</h1><p class="sub">Price, availability and verification for each room.</p></div><button class="btn p" data-act="Listing builder opens: rooms, photos, map pin, amenities">${t('newListing')}</button></div>
-<div class="kpis">${L.filter(l=>l.kind=='Jikmis branch').map(l=>`<div class="card"><div class="photo" style="height:120px;margin-bottom:12px">${house(l.hue,'0 0 400 200')}</div><h3>${l.name}, ${l.area}</h3><p class="meta">${npr(l.rent)}/mo · ${l.avail}</p><div class="row">${badge('v')}<span class="chip">${l.facts.filter(f=>f[2]=='u').length} unknown</span></div><div class="row" style="margin-top:12px"><button class="btn" data-act="Calendar opened">Calendar</button><button class="btn" data-act="Price editor opened">Edit price</button></div></div>`).join('')}</div>
+<div class="kpis">${L.filter(l=>l.kind=='Jikmis branch').map(l=>`<div class="card"><div class="photo">${photo(l)}</div><h3>${l.name}, ${l.area}</h3><p class="meta">${npr(l.rent)}/mo · ${l.avail}</p><div class="row">${badge('v')}<span class="chip">${l.facts.filter(f=>f[2]=='u').length} unknown</span></div><div class="row" style="margin-top:12px"><button class="btn" data-act="Calendar opened">Calendar</button><button class="btn" data-act="Price editor opened">Edit price</button></div></div>`).join('')}</div>
 <p class="note">Every 90 days you’ll be asked to confirm price and availability; unconfirmed facts drop to “unknown”.</p>`},
 income(){const m=[['Jul',182],['Aug',196],['Sep',204],['Oct',221],['Nov',238],['Dec',226]],mx=250;return`<div class="head"><div><h1>${t('hIncome')}</h1><p class="sub">Thousand NPR per month, all rooms.</p></div></div>
 <div class="g2"><div class="card">${m.map(([a,b])=>`<div class="hbar"><span>${a}</span><div class="track" style="height:18px"><i style="width:${b/mx*100}%"></i></div><span class="num">${b}k</span></div>`).join('')}</div>
@@ -354,6 +466,83 @@ verify(){const q=L.filter(l=>S.ver[l.id]);return`<div class="head"><div><h1>${t(
 ${q.map(l=>`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><h2>${l.name}, ${l.area}</h2><p class="meta">${l.owner}</p></div>${badge(S.ver[l.id])}</div><div class="facts two" style="margin-top:8px">${l.facts.map(([a,b,c])=>`<div class="fact"><span>${a}: ${b}</span>${badge(c)}</div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn b" data-ver="${l.id}" data-s="v">${t('markV')}</button><button class="btn" data-ver="${l.id}" data-s="u">${t('flag')}</button></div></div>`).join('')}`}
 };
 
+/* Saved homes and bookings, for PC and phone */
+const phone=matchMedia('(max-width:1099px)');
+const isPhone=()=>phone.matches;
+const homeOf=id=>L.find(l=>l.id==id);
+const smallCard=(l,extra)=>`<div class="small"><div class="pic" data-open="${l.id}">${photo(l)}</div><button class="txt" data-open="${l.id}"><h3>${l.name} · ${l.area}</h3><span class="meta">${icon('pin')}${l.area}, Kathmandu Valley</span><span class="price">${npr(l.rent)} <small>/ month</small></span></button>${extra}</div>`;
+const staysHtml=()=>S.stays.length?S.stays.map(b=>smallCard(homeOf(b.id),`<span class="tagdark">Booked · ${b.date}</span>`)).join(''):`<div class="empty">${icon('calendar')}No bookings yet.</div>`;
+const savedHtml=()=>S.saved.length?S.saved.map(id=>{const l=homeOf(id);return smallCard(l,`<div class="side">${heart(l)}<span class="stars">${icon('star')}${score(l)}%</span></div>`)}).join(''):`<div class="empty">${icon('heart')}Tap the heart on a home to save it here.</div>`;
+V.matches=()=>`<div class="head"><div><h1>${t('results')}</h1><p class="sub">Every home, best match first.</p></div></div><section class="cards">${resultsHtml()}</section>`;
+V.saved=()=>`<div class="head"><h1>${t('saved')}</h1></div><div class="g2"><section><h2 style="margin-bottom:14px">Recent Booking</h2>${staysHtml()}</section><section><h2 style="margin-bottom:14px">Saved Homes</h2>${savedHtml()}</section></div>`;
+
+/* Phone pages. A page that is not here uses the same page as PC. */
+const phoneHead=(title,to)=>`<div class="phead"><button data-go="${to}" aria-label="Back">${icon('left')}</button><h1>${title}</h1></div>`;
+const searchBox=()=>`<div class="search"><label>${icon('search')}<input id="find" type="search" value="${esc(S.find)}" placeholder="Where do you want to live?" aria-label="Search by area"></label><button data-go="profile" aria-label="Edit my lifestyle">${icon('sliders')}</button></div>`;
+function foundHtml(){
+ let list=ranked().filter(l=>(l.name+' '+l.area).toLowerCase().includes(S.find.trim().toLowerCase()));
+ if(S.sort!='all'&&S.tab=='discover')list.sort((a,b)=>val(b,S.sort)-val(a,S.sort));
+ return list.length?list.map(homeCard).join(''):'<p class="sub">No home in that area yet. Try Patan, Thamel or Boudha.</p>';
+}
+const dayNames=['S','M','T','W','T','F','S'];
+const nextDays=()=>[1,2,3,4,5,6].map(n=>{const d=new Date();d.setDate(d.getDate()+n);return{n:d.getDate(),w:dayNames[d.getDay()],full:d.getDate()+' '+d.toLocaleString('en',{month:'long'})}});
+const daysHtml=pickable=>`<div class="days">${nextDays().map(d=>pickable?`<button class="${S.visit[S.sel]==d.full?'on':''}" data-visit="${d.full}"><b>${d.n}</b>${d.w}</button>`:`<span><b>${d.n}</b>${d.w}</span>`).join('')}</div>`;
+const snap=(ic,n,label)=>`<div><i>${icon(ic)}</i><b>${n}</b>${label}</div>`;
+const mintTop=(l,back,badgeText)=>`<div class="mhero">${photo(l)}<button class="glass" ${back} aria-label="Back">${icon('back')}</button><button class="glass r" data-act="Link to ${l.name}, ${l.area} is ready to share" aria-label="Share">${icon('share')}</button></div>
+<div class="mtitle"><h1>${l.name} ${l.area}</h1><span class="trend">${icon('trend')}${badgeText}</span></div><p class="where">${icon('pin')}${l.area}, Kathmandu Valley</p>`;
+
+const P={
+/* Image 2: home */
+discover(){return`<div class="place"><div><b>Current Location</b><p>Kathmandu, Nepal</p></div><nav><button data-go="assistant" aria-label="Assistant">${icon('chat')}</button><button class="av" data-go="profile" aria-label="${t('profile')}">${esc((S.user.name||'U')[0].toUpperCase())}</button></nav></div>
+<h1 class="big">Find Your Desired Home</h1>${searchBox()}
+<h2>Categories</h2><div class="cats">${[['all','home','All'],['commute','bus',t('commute')],['gym','gym','Gym'],['shops','shop',t('shops')]].map(([k,i,n])=>`<button class="${S.sort==k?'on':''}" data-sort="${k}">${icon(i)}${n}</button>`).join('')}</div>
+<div class="foryou"><div><h2>For You</h2><p class="sub">${esc(S.profile.dest)}</p></div><button data-go="matches">See All</button></div>
+<div class="cards slide" id="found">${foundHtml()}</div>
+<h2>${t('matters')}</h2><p class="sub">${t('slideNote')}</p><div class="sls">${CRIT.map(([k])=>`<div class="sl"><label for="w-${k}">${t(k)} <b id="wl-${k}">${lvl(S.w[k])}</b></label><input type="range" id="w-${k}" min="0" max="5" value="${S.w[k]}" data-w="${k}"></div>`).join('')}</div>
+<div class="fig" id="map">${mapSvg()}</div>`},
+/* Image 2: list of homes */
+matches(){return`${phoneHead('Kathmandu','discover')}${searchBox()}<div class="cards" id="found" style="margin-top:20px">${foundHtml()}</div>`},
+/* Image 2: recent booking and saved */
+saved(){return`${phoneHead('Recent Booking','discover')}${staysHtml()}<h2>${t('saved')}</h2>${savedHtml()}`},
+/* Image 1: one home, for the seeker */
+detail(){const l=homeOf(S.sel),n=score(l),stay=S.stays.find(b=>b.id==l.id);return`<div class="mint">${mintTop(l,'data-go="matches"',n+'% match')}
+<span class="avail">${l.avail}</span>
+<div class="pills"><button data-book="${l.id}">${icon('edit')}Book</button><button data-addcmp="${l.id}">${icon('compare')}${t('compare')}</button><button data-save="${l.id}">${icon(S.saved.includes(l.id)?'heartfull':'heart')}${S.saved.includes(l.id)?'Saved':'Save'}</button></div>
+<div class="card"><h2>Match Snapshot</h2><div class="snap">${snap('wallet',val(l,'budget'),'Budget')}${snap('bus',val(l,'commute'),'Commute')}${snap('gym',val(l,'gym'),'Gym')}${snap('shop',val(l,'shops'),'Shops')}</div></div>
+<div class="line"><h2>Your Booking</h2><button data-go="saved">View all</button></div><div class="card empty">${icon('calendar')}${stay?`${stay.type} stay from ${stay.date}`:'No booking for this home yet.'}</div>
+<div class="card"><div class="line in"><h2>Visit This Home</h2><span>${S.visit[l.id]||'Pick a day'}</span></div>${daysHtml(1)}</div>
+<div class="card"><h2>More Homes</h2><div class="round3">${ranked().filter(x=>x.id!=l.id).slice(0,3).map(x=>`<button data-open="${x.id}">${photo(x)}<b>${x.area}</b><span>${x.sc2}% match</span></button>`).join('')}</div></div>
+<div class="card"><h2>${t('why')} ${n}%</h2><ul class="acts">${l.pro.map(x=>`<li><i>${icon('heart')}</i>${x}<span>Good</span></li>`).join('')}${l.con.map(x=>`<li><i>${icon('eye')}</i>${x}<span>Check</span></li>`).join('')}${l.unk.map(x=>`<li><i>${icon('search')}</i>${x}<span>${t('u')}</span></li>`).join('')}</ul></div>
+<div class="card"><h2>${t('facts')}</h2><div class="facts">${l.facts.map(([a,b,c])=>`<div class="fact"><span>${a}<br><b>${b}</b></span>${badge(c)}</div>`).join('')}</div></div>
+<div class="card boost"><i>${icon('home')}</i><div><h2>${npr(l.rent+l.fare)} / month</h2><p>Rent and bus fares together</p></div><button class="btn p" data-book="${l.id}">Book Now</button></div></div>`},
+/* Image 1: one property, for the owner */
+listings(){const mine=L.filter(l=>l.kind=='Jikmis branch'),l=homeOf(S.listing),leads=S.leads.filter(x=>x.room.includes(l.area));return`<div class="mint">${mintTop(l,'data-go="leads"','Trending')}
+<label class="avail">Available${icon('down')}<select id="ownhome" aria-label="Choose a property">${mine.map(x=>`<option value="${x.id}" ${x.id==l.id?'selected':''}>${x.name}, ${x.area}</option>`).join('')}</select></label>
+<div class="pills"><button data-act="Price editor opened">${icon('edit')}Edit</button><button data-go="leads">${icon('people')}Leads</button><button data-act="Seekers see the photos, the match score and the facts">${icon('eye')}Tenant View</button></div>
+<div class="card"><h2>Quick Snapshot (7d)</h2><div class="snap">${snap('eye',24+leads.length*9,'Views')}${snap('chat',leads.length,'Chats')}${snap('calendar',leads.filter(x=>!x.st).length,'Pending')}${snap('heart',4+leads.length,'Saves')}</div></div>
+<div class="line"><h2>Booking Requests</h2><button data-go="leads">View all</button></div><div class="card empty">${icon('calendar')}${leads.filter(x=>!x.st).length?leads.filter(x=>!x.st).length+' requests waiting for your answer.':'No pending booking requests.'}</div>
+<div class="card"><div class="line in"><h2>Availability</h2><button data-act="Calendar opened">Full Calendar</button></div>${daysHtml()}</div>
+<div class="card"><h2>Hot Leads</h2>${leads.length?`<div class="round3">${leads.map(x=>`<button data-go="leads"><span class="face">${x.who[0]}</span><b>${x.who}</b><span>${x.score}% match</span></button>`).join('')}</div>`:'<p class="sub">No leads for this home yet.</p>'}</div>
+<div class="card"><h2>Live Activity</h2><ul class="acts">${['A seeker opened this home','A seeker saved this home','This home was shown in matches','This home was shown in matches'].map(x=>`<li><i>${icon('heart')}</i>${x}<span>Recently</span></li>`).join('')}</ul></div>
+<div class="card boost"><i>${icon('speaker')}</i><div><h2>Boost Listing</h2><p>Show this home to more people.</p></div><button class="btn p" data-act="Boost requested. It never changes a match score.">Boost Now</button></div>
+<p class="note">Sample numbers for illustration.</p></div>`}
+};
+
+/* Image 2: booking form, one page on phone */
+function phoneBooking(){
+ const b=S.bk,l=homeOf(b.id),night=Math.round(l.rent/25/50)*50,month=b.type=='Monthly',total=month?l.rent*2:night*b.nights;
+ if(b.step==3)return bookingView();
+ return`<div class="bform"><div class="phead"><button data-bkclose="1" aria-label="Back">${icon('left')}</button><h1>Booking Form</h1></div>
+${smallCard(l,`<span class="tagdark">${score(l)}% match</span>`)}
+<div class="seg" style="margin:22px 0 16px">${['Monthly','Nightly'].map(x=>`<button class="${b.type==x?'on':''}" data-bktype="${x}">${t(x.toLowerCase())}</button>`).join('')}</div>
+<div class="boxes"><label><span>${month?t('moveIn'):t('checkIn')}</span><input type="date" id="bk-date" value="${b.date}"></label>${month?`<label><span>${t('months')}</span><select id="bk-months">${[3,6,12].map(m=>`<option ${b.months==m?'selected':''}>${m}</option>`).join('')}</select></label>`:`<label><span>${t('nights')}</span><input type="number" id="bk-nights" min="1" max="30" value="${b.nights}"></label>`}</div>
+<h2>${t('method')}</h2><div class="cats">${[['Card','wallet'],['eSewa','phone'],['Khalti','phone'],['ConnectIPS','building']].map(([n,i])=>`<button class="${b.pay==n?'on':''}" data-bkpay="${n}">${icon(i)}${n}</button>`).join('')}</div>
+<p class="note">${month?'First month and a refundable deposit.':`${b.nights} nights × ${npr(night)}.`} Prototype: no payment is taken.</p>
+<div class="total"><div>Total<b>${npr(total)}</b></div><button class="btn p" data-bkstep="3">Confirm</button></div></div>`}
+
+/* Icon for every page in the menus */
+const TABICON={discover:'home',matches:'compass',detail:'building',compare:'compare',saved:'heartfull',assistant:'chat',profile:'person',leads:'people',listings:'home',income:'wallet',dash:'grid',bookings:'calendar',tasks:'check',report:'tool',verify:'shield'};
+
 Object.assign(T,{
 portalTitle:['Partner portal','साझेदार पोर्टल'],portalSub:['For owners, operators, staff and admins. Sign in with your account — your assigned role decides which dashboard and data you can see.','घरधनी, सञ्चालक, कर्मचारी र प्रशासकका लागि। आफ्नो खाताबाट साइन इन गर्नुहोस् — तोकिएको भूमिकाले तपाईंले देख्ने ड्यासबोर्ड र डाटा निर्धारण गर्छ।'],
 partnerSignin:['Partner sign in','साझेदार साइन इन'],home:['← Back to home','← गृहपृष्ठमा फर्कनुहोस्'],
@@ -365,10 +554,10 @@ name:['Your name','तपाईंको नाम'],nextBtn:['Next','अर्�
 const DEMO={'owner@demo.jikmis':'owner','operator@demo.jikmis':'operator','staff@demo.jikmis':'staff','admin@demo.jikmis':'admin'};
 const PERM={seeker:'your matches, bookings and messages',owner:'your own properties, leads and income',operator:'all Jikmis branches: pricing, finance and staff',staff:'today’s tasks at the Thamel branch only',admin:'listing verification and platform settings'};
 const JSTEPS=['j1','j2','j3','j4','j5','j6'];
-const artHead=()=>`<div class="row" style="justify-content:space-between"><a class="logo" href="index.html" style="margin:0;text-decoration:none;color:inherit"><i style="background:var(--onacc);color:var(--acc)">J</i>Jikmis LifeMatch</a></div>`;
+const artHead=()=>`<a class="brand" href="index.html"><span class="mark">LM</span>JIKMIS LIFEMATCH</a>`;
 
 function loginView(){const g=S.login,portal=S.auth=='portal';return`<div class="login"><section class="art">${artHead()}<h1>${portal?t('portalTitle'):t('welcome')}</h1><p>${portal?t('portalSub'):t('welcomeSub')}</p>
-${portal?`<div class="rolegrid">${['owner','operator','staff','admin'].map(r=>`<div><b>${t(r)}</b><span>${PERM[r]}</span></div>`).join('')}</div>`:`<div class="mini">${mapSvg('20 70 360 200',1)}</div>`}</section>
+${portal?`<div class="rolegrid">${['owner','operator','staff','admin'].map(r=>`<div><b>${t(r)}</b><span>${PERM[r]}</span></div>`).join('')}</div>`:''}</section>
 <section class="formside"><a class="back" href="index.html">${t('home')}</a><div class="row" style="justify-content:space-between;margin:14px 0 24px"><h1>${portal?t('partnerSignin'):t('signin')}</h1>${langHtml()}</div><p class="sub" style="margin:-12px 0 20px">${t('signinSub')}</p>
 <form id="loginForm"><label class="field"><span>${t('phone')}</span><input id="l-id" value="${esc(g.id)}" placeholder="${portal?'you@company.com':'98XXXXXXXX'}" autocomplete="username" ${g.step>1?'readonly':''}></label>
 ${g.step>1?`<label class="field"><span>${t('code')}</span><input id="l-code" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"></label><button class="btn p w">${t('signin')}</button><button type="button" class="btn w" style="margin-top:8px;border:0" data-relogin="1">Use a different account</button>`:`<button class="btn p w">${t('sendCode')}</button>`}</form>
@@ -397,7 +586,9 @@ function finishJoin(){const j=S.j,w={budget:2,commute:2,transport:2,gym:2,shops:
  if(j.top[0])w[j.top[0]]=5;if(j.top[1])w[j.top[1]]=4;S.w=w;store.set('lm-w',w);
  S.profile={stay:j.stay,target:j.target,max:j.max,dest:j.dest||'College, Pulchowk (Lalitpur)',limit:parseInt(j.limit),mode:j.mode,must:j.must.length?j.must:['Wi-Fi'],vibe:j.vibe,rhythm:j.rhythm};
  signIn({id:j.id,name:j.name,role:'seeker'});toast(`Welcome${j.name?', '+j.name.split(' ')[0]:''} — here are your matches`)}
-function signIn(u){S.user=u;store.set('lm-user',u);store.set('lm-profile',S.profile);S.role=u.role;S.tab=ROLES[u.role][0];S.login={step:1,id:''};render();scrollTo({top:0})}
+const wanted=new URLSearchParams(location.search).get('home');
+function openWanted(){if(S.role=='seeker'&&L.some(l=>l.id==wanted)){S.sel=wanted;S.tab='detail'}}
+function signIn(u){S.user=u;store.set('lm-user',u);store.set('lm-profile',S.profile);S.role=u.role;S.tab=ROLES[u.role][0];openWanted();S.login={step:1,id:''};render();scrollTo({top:0})}
 
 const langHtml=()=>`<div class="lang" role="group" aria-label="Language"><button class="${S.lang=='en'?'on':''}" data-lang="en">EN</button><button class="${S.lang=='ne'?'on':''}" data-lang="ne">नेपाली</button></div>`;
 
@@ -421,11 +612,22 @@ function bookingView(){const b=S.bk;if(!b)return'';const l=L.find(x=>x.id==b.id)
 function render(){
  document.documentElement.lang=S.lang=='ne'?'ne':'en';
  if(!S.user){$('#root').innerHTML=S.auth=='join'?joinView():loginView();$('#modal').innerHTML='';if(location.hash.slice(1)!==S.auth)try{history.replaceState(null,'','#'+S.auth)}catch(e){}if(S.auth=='join'&&S.j.step==6)setTimeout(()=>{if(!S.user&&S.j.step==6)finishJoin()},matchMedia('(prefers-reduced-motion: reduce)').matches?600:2800);return}
- const u=S.user,nm=u.name||u.id||'U';
- $('#root').innerHTML=`<header class="top"><div class="bar"><a class="logo" href="index.html" style="text-decoration:none;color:inherit"><i>J</i>Jikmis <span>LifeMatch</span></a><span class="rolechip" title="Permissions: ${PERM[S.role]}">${t(S.role)}</span>${langHtml()}<div class="me"><div class="av">${esc(nm[0].toUpperCase())}</div><span>${esc(nm)}</span><button class="btn" data-signout="1">${t('signout')}</button></div></div>
- <nav class="tabs">${ROLES[S.role].map(k=>`<button class="${k==S.tab?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}</nav></header>
- <main>${V[S.tab]()}${S.lang=='ne'?`<p class="note" style="margin-top:24px">${t('nepNote')}</p>`:''}</main>`;
- $('#modal').innerHTML=bookingView();
+ const u=S.user,nm=u.name||u.id||'U',tabs=ROLES[S.role];
+ const page=(isPhone()&&P[S.tab]||V[S.tab])(),note=S.lang=='ne'?`<p class="note" style="margin-top:24px">${t('nepNote')}</p>`:'';
+ if(isPhone()){
+  /* the seeker has the 4 icons of the design, the other roles have one icon for each of their pages */
+  const menu=S.role=='seeker'?['discover','profile','matches','saved']:tabs;
+  const own=P[S.tab],bar=S.role=='seeker'?phoneHead(t(S.tab),'discover'):`<div class="place"><div><b>${t(S.role)}</b><p>${esc(nm)}</p></div>${langHtml()}<button class="round" data-signout="1" aria-label="${t('signout')}">${icon('out')}</button></div>`;
+  $('#root').innerHTML=`<main class="page tab-${S.tab}">${own?'':bar}${page}${S.tab=='profile'?`<div class="row" style="margin-top:20px;justify-content:space-between">${langHtml()}<button class="btn" data-signout="1">${t('signout')}</button></div>`:''}${note}</main>
+ <nav class="bottom" aria-label="Main">${menu.map(k=>`<button class="${k==S.tab?'on':''}" data-tab="${k}" aria-label="${t(k)}">${icon(TABICON[k])}</button>`).join('')}</nav>`;
+ }else{
+  const top=tabs.filter(k=>!['matches','assistant','profile'].includes(k)),side=tabs.filter(k=>!['matches','detail'].includes(k));
+  $('#root').innerHTML=`<div class="frame app"><div class="wash"></div>
+ <header class="menu"><a class="brand" href="index.html"><span class="mark">LM</span>JIKMIS LIFEMATCH</a><nav class="pillmenu" aria-label="Main">${top.map(k=>`<button class="${k==S.tab?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}</nav>${langHtml()}<button class="darkpill" data-signout="1" title="${PERM[S.role]}">${t('signout')} <span>${icon('out')}</span></button></header>
+ <div class="body"><aside class="rail" aria-label="Shortcuts"><a class="dot" href="index.html" title="LifeMatch" aria-label="LifeMatch website">${icon('globe')}</a><div class="group">${side.map(k=>`<button class="dot${k==S.tab?' on':''}" data-tab="${k}" title="${t(k)}" aria-label="${t(k)}">${icon(TABICON[k]=='heartfull'?'heart':TABICON[k])}</button>`).join('')}</div><div class="face" title="${esc(nm)}">${esc(nm[0].toUpperCase())}</div>${t(S.role)}</aside>
+ <main>${page}${note}</main></div></div>`;
+ }
+ $('#modal').innerHTML=isPhone()&&S.bk?phoneBooking():bookingView();
  const h=S.role+'-'+S.tab;if(location.hash.slice(1)!==h)try{history.replaceState(null,'','#'+h)}catch(e){}
 }
 function go(tab,role){if(role&&S.user&&role!==S.user.role)return;if(role)S.role=role;S.tab=tab;render();scrollTo({top:0})}
@@ -439,8 +641,8 @@ function aiReply(q){const s=q.toLowerCase(),r=ranked();
 function openBooking(id){S.bk={id,step:1,type:'Monthly',date:'2027-01-01',months:6,nights:3,pay:'eSewa',ref:'JLM-'+(10480+Math.floor(Math.random()*500))};render();setTimeout(()=>$('.modal button, .modal input')?.focus(),0)}
 function readBk(){const b=S.bk;if(!b)return;const d=$('#bk-date');if(d)b.date=d.value;const m=$('#bk-months');if(m)b.months=+m.value;const n=$('#bk-nights');if(n)b.nights=Math.max(1,+n.value||1)}
 
-document.addEventListener('click',e=>{const d=e.target.closest('[data-role],[data-tab],[data-go],[data-open],[data-sel],[data-act],[data-addcmp],[data-lead],[data-ver],[data-seg],[data-q],[data-lang],[data-demo],[data-relogin],[data-jset],[data-jtop],[data-jback],[data-google],[data-signout],[data-book],[data-bkstep],[data-bkclose],[data-bktype],[data-bkpay]');if(!d)return;const s=d.dataset;
- if(s.bkclose){if(s.bkclose=='ov'&&e.target!==d)return;if(S.bk&&S.bk.step==3){const b=S.bk,l=L.find(x=>x.id==b.id);(S.myBookings=S.myBookings||[]).push([S.user.id,`${l.name} · ${l.area}`,`From ${b.date}`,b.type,'Paid'])}S.bk=null;render();return}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-role],[data-tab],[data-go],[data-open],[data-sel],[data-act],[data-addcmp],[data-lead],[data-ver],[data-seg],[data-q],[data-lang],[data-demo],[data-relogin],[data-jset],[data-jtop],[data-jback],[data-google],[data-signout],[data-book],[data-bkstep],[data-bkclose],[data-bktype],[data-bkpay],[data-save],[data-visit],[data-sort]');if(!d)return;const s=d.dataset;
+ if(s.bkclose){if(s.bkclose=='ov'&&e.target!==d)return;if(S.bk&&S.bk.step==3){const b=S.bk,l=L.find(x=>x.id==b.id);(S.myBookings=S.myBookings||[]).push([S.user.id,`${l.name} · ${l.area}`,`From ${b.date}`,b.type,'Paid']);S.stays.unshift({id:b.id,date:b.date,type:b.type});store.set('lm-stays',S.stays)}S.bk=null;render();return}
  if(s.lang){S.lang=s.lang;store.set('lm-lang',S.lang);render()}
  else if(s.demo){$('#l-id').value=s.demo;$('#loginForm').requestSubmit()}
  else if(s.relogin){S.login={step:1,id:''};render()}
@@ -456,6 +658,9 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-role],[dat
  else if(s.bkpay){S.bk.pay=s.bkpay;render()}
  else if(s.bkstep){readBk();S.bk.step=+s.bkstep;render();if(S.bk.step==3)toast('Payment received — booking confirmed')}
  else if(s.open||s.sel){S.sel=s.open||s.sel;go('detail','seeker')}
+ else if(s.save){const i=S.saved.indexOf(s.save);i<0?S.saved.push(s.save):S.saved.splice(i,1);store.set('lm-saved',S.saved);const y=scrollY;render();scrollTo({top:y,behavior:'instant'})}
+ else if(s.visit){S.visit[S.sel]=s.visit;const y=scrollY;render();scrollTo({top:y,behavior:'instant'});toast('Visit requested for '+s.visit)}
+ else if(s.sort){S.sort=s.sort;render()}
  else if(s.act)toast(s.act);
  else if(s.addcmp){S.cmp=[S.cmp[1],s.addcmp];if(S.cmp[0]==S.cmp[1])S.cmp[0]=L.find(l=>l.id!=s.addcmp).id;go('compare')}
  else if(s.lead){S.leads[s.lead].st=s.st;render();toast(s.st)}
@@ -464,10 +669,12 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-role],[dat
  else if(s.q){$('#q').value=s.q;$('#ask').requestSubmit()}
 });
 document.addEventListener('input',e=>{const x=e.target;
- if(x.dataset.w){S.w[x.dataset.w]=+x.value;store.set('lm-w',S.w);$('#wl-'+x.dataset.w).textContent=lvl(+x.value);$('#results').innerHTML=resultsHtml();$('#map').firstElementChild.outerHTML=mapSvg();$('#pick').innerHTML=pickHtml()}
+ if(x.id=='find'){S.find=x.value;$('#found').innerHTML=foundHtml()}
+ if(x.dataset.w){S.w[x.dataset.w]=+x.value;store.set('lm-w',S.w);$('#wl-'+x.dataset.w).textContent=lvl(+x.value);if($('#results'))$('#results').innerHTML=resultsHtml();if($('#found'))$('#found').innerHTML=foundHtml();if($('#map'))$('#map').firstElementChild.outerHTML=mapSvg();if($('#pick'))$('#pick').innerHTML=pickHtml()}
 });
 document.addEventListener('change',e=>{const x=e.target;
  if(x.id=='scen'){S.scen=x.checked;render()}
+ else if(x.id=='ownhome'){S.listing=x.value;render()}
  else if(x.dataset.cmp){S.cmp[+x.dataset.cmp]=x.value;render()}
  else if(x.dataset.task){S.tasks[+x.dataset.task].done=x.checked;render()}
  else if(x.id=='bk-months'||x.id=='bk-nights'){readBk();render()}
@@ -488,8 +695,9 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  else if(f.id=='rep'){const x=$('#r-txt').value.trim()||'Issue';S.tasks.push({t:x+' · '+$('#r-room').value,d:'Reported just now'+($('#r-block').checked?' · room blocked':''),k:'Maintenance',done:false});toast('Ticket opened, manager alerted');go('tasks')}
 });
 addEventListener('hashchange',()=>{fromHash();render()});
-if(S.user){S.role=S.user.role||'seeker';S.tab=ROLES[S.role][0]}
+if(S.user){S.role=S.user.role||'seeker';S.tab=ROLES[S.role][0];openWanted()}
 fromHash();render();
+phone.addEventListener('change',render);
 addEventListener('pageshow',e=>{if(e.persisted){S.user=store.get('lm-user',null);if(!S.user)S.auth=['join','portal','login'].includes(location.hash.slice(1))?location.hash.slice(1):'login';render()}});
 }
 </script>

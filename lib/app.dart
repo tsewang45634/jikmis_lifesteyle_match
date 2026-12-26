@@ -1,4 +1,4 @@
-import 'pages/profile_page.dart';
+import 'pages/first_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyApp extends StatelessWidget {
@@ -8,7 +8,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: ProfilePage(),
+      title: "LifeMatch",
+      theme: ThemeData(
+        fontFamily: "Poppins",
+        hoverColor: Colors.transparent,
+      ),
+      home: FirstPage(),
     );
   }
 }

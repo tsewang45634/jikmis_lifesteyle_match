@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "git clone --depth 1 -b 3.50.4 https://github.com/flutter/flutter.git flutter_sdk",
+  "buildCommand": "flutter_sdk/bin/flutter build web --release",
+  "outputDirectory": "build/web"
+}

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '../app_colors.dart';
+import '../match_score.dart';
 import '../my_data.dart';
 import '../property.dart';
+import '../widgets/booking_panel.dart';
 import '../widgets/web_frame.dart';
 import '../widgets/web_title.dart';
 import 'web_detail_page.dart';
@@ -20,7 +22,7 @@ class _WebSavedPageState extends State<WebSavedPage> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => WebDetailPage(property: property)),
+          MaterialPageRoute(maintainState: false, builder: (context) => WebDetailPage(property: property)),
         );
       },
       child: Container(
@@ -68,15 +70,15 @@ class _WebSavedPageState extends State<WebSavedPage> {
           children: [
             const WebTitle(
               darkText: "Your",
-              brownText: "Booking",
-              smallText: "The home you booked",
+              brownText: "Bookings",
+              smallText: "Bookings, receipts, visits and reviews",
             ),
             const SizedBox(height: 18),
 
-            if (bookedHome == null)
-              const Text("No booking yet. Open a home and press Book Now."),
-            if (bookedHome != null)
-              buildHomeRow(bookedHome!, "Booked: move in $bookedMoveIn, stay $bookedStay"),
+            const SizedBox(
+              width: 620,
+              child: BookingPanel(darkColor: charcoal),
+            ),
 
             const SizedBox(height: 26),
 
@@ -87,9 +89,9 @@ class _WebSavedPageState extends State<WebSavedPage> {
             ),
             const SizedBox(height: 18),
 
-            if (patan.saved) buildHomeRow(patan, "NPR ${patan.rent} per month"),
-            if (thamel.saved) buildHomeRow(thamel, "NPR ${thamel.rent} per month"),
-            if (boudha.saved) buildHomeRow(boudha, "NPR ${boudha.rent} per month"),
+            if (patan.saved) buildHomeRow(patan, getPriceText(patan)),
+            if (thamel.saved) buildHomeRow(thamel, getPriceText(thamel)),
+            if (boudha.saved) buildHomeRow(boudha, getPriceText(boudha)),
             if (!patan.saved && !thamel.saved && !boudha.saved)
               const Text("Press the heart on a home to save it here."),
           ],

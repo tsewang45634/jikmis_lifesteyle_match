@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import '../app_colors.dart';
+import '../booking_actions.dart';
 import '../match_score.dart';
 import '../my_data.dart';
 import '../property.dart';
+import '../widgets/facts_card.dart';
+import '../widgets/visit_card.dart';
 import '../widgets/web_frame.dart';
 import 'web_saved_page.dart';
 
@@ -18,7 +21,8 @@ class WebDetailPage extends StatefulWidget {
 class _WebDetailPageState extends State<WebDetailPage> {
   int photoNumber = 1;
   String moveIn = "1 Feb 2027";
-  String stay = "1 month";
+  String stay = getFirstStay();
+  String people = "1 person";
   String payment = "eSewa";
 
   // Path of the photo with this number
@@ -34,13 +38,13 @@ class _WebDetailPageState extends State<WebDetailPage> {
 
   // Save the booking and show it
   void confirmBooking() {
-    bookedHome = widget.property;
-    bookedMoveIn = moveIn;
-    bookedStay = stay;
+    setState(() {
+      bookHome(widget.property, moveIn, stay, people, payment);
+    });
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => WebSavedPage()),
+      MaterialPageRoute(maintainState: false, builder: (context) => WebSavedPage()),
     );
   }
 
@@ -125,9 +129,24 @@ class _WebDetailPageState extends State<WebDetailPage> {
     );
   }
 
+  Widget buildWhiteBox(Widget child) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: Colors.white70,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: child,
+    );
+  }
+
   // Booking form on the right side
   Widget buildBookingCard() {
-    int total = widget.property.rent * getMonths(stay);
+    int stayPrice = getStayPrice(widget.property, stay);
+    int deposit = getDeposit(stay);
+    int total = stayPrice + deposit;
+    String problem = getBookingProblem(widget.property);
 
     return Container(
       width: 260,
@@ -166,14 +185,38 @@ class _WebDetailPageState extends State<WebDetailPage> {
           DropdownButtonFormField<String>(
             value: stay,
             decoration: buildDecoration("Stay"),
-            items: const [
-              DropdownMenuItem(value: "1 month", child: Text("1 month")),
-              DropdownMenuItem(value: "3 months", child: Text("3 months")),
-              DropdownMenuItem(value: "6 months", child: Text("6 months")),
+            items: [
+              if (stayType == "Short stay")
+                const DropdownMenuItem(value: "3 nights", child: Text("3 nights")),
+              if (stayType == "Short stay")
+                const DropdownMenuItem(value: "7 nights", child: Text("7 nights")),
+              if (stayType == "Monthly rental")
+                const DropdownMenuItem(value: "1 month", child: Text("1 month")),
+              if (stayType == "Monthly rental")
+                const DropdownMenuItem(value: "3 months", child: Text("3 months")),
+              if (stayType == "Monthly rental")
+                const DropdownMenuItem(value: "6 months", child: Text("6 months")),
             ],
             onChanged: (value) {
               setState(() {
                 stay = value!;
+              });
+            },
+          ),
+
+          const SizedBox(height: 14),
+
+          DropdownButtonFormField<String>(
+            value: people,
+            decoration: buildDecoration("People"),
+            items: const [
+              DropdownMenuItem(value: "1 person", child: Text("1 person")),
+              DropdownMenuItem(value: "2 people", child: Text("2 people")),
+              DropdownMenuItem(value: "3 people", child: Text("3 people")),
+            ],
+            onChanged: (value) {
+              setState(() {
+                people = value!;
               });
             },
           ),
@@ -203,6 +246,10 @@ class _WebDetailPageState extends State<WebDetailPage> {
             "NPR $total",
             style: const TextStyle(fontFamily: "Marcellus", fontSize: 28, color: brown),
           ),
+          Text(
+            "Stay NPR $stayPrice + deposit NPR $deposit",
+            style: const TextStyle(fontSize: 11, color: webGrey),
+          ),
           const Text(
             "Demo: no real payment is taken.",
             style: TextStyle(fontSize: 11, color: webGrey),
@@ -210,18 +257,21 @@ class _WebDetailPageState extends State<WebDetailPage> {
 
           const SizedBox(height: 14),
 
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: charcoal,
-                foregroundColor: Colors.white,
+          if (problem != "")
+            Text(problem, style: const TextStyle(fontSize: 14, color: brown)),
+          if (problem == "")
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: charcoal,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: confirmBooking,
+                child: const Text("Book Now"),
               ),
-              onPressed: confirmBooking,
-              child: const Text("Book Now"),
             ),
-          ),
         ],
       ),
     );
@@ -260,6 +310,8 @@ class _WebDetailPageState extends State<WebDetailPage> {
                       buildSmallPhoto(3),
                     ],
                   ),
+                  const SizedBox(height: 20),
+                  buildWhiteBox(VisitCard(property: property, mainColor: brown)),
                 ],
               ),
             ),
@@ -292,7 +344,7 @@ class _WebDetailPageState extends State<WebDetailPage> {
                     style: const TextStyle(fontFamily: "Marcellus", fontSize: 30, color: brown),
                   ),
                   Text(
-                    "Rent NPR ${property.rent} + transport NPR ${property.transportFare} per month",
+                    "Rent NPR ${property.rent} + travel NPR ${getFare(property, destination)} per month",
                     style: const TextStyle(fontSize: 12, color: webGrey),
                   ),
                   const SizedBox(height: 22),
@@ -302,9 +354,20 @@ class _WebDetailPageState extends State<WebDetailPage> {
                   buildScoreRow("Gym", property.gymScore),
                   buildScoreRow("Shops", property.shopsScore),
                   const SizedBox(height: 8),
-                  buildReason(property.goodPoint1, Icons.check_circle_outline),
-                  buildReason(property.goodPoint2, Icons.check_circle_outline),
-                  buildReason(property.badPoint, Icons.info_outline),
+                  buildReason(
+                    "${getLabel(getCommuteScore(property))}: ${getCommuteText(property)}",
+                    Icons.schedule,
+                  ),
+                  buildReason(
+                    "${getLabel(getBudgetScore(property))}: ${getBudgetText(property)}",
+                    Icons.wallet,
+                  ),
+                  buildReason(
+                    "${getParkingLabel(property)}: ${getParkingText(property)}",
+                    Icons.local_parking,
+                  ),
+                  const SizedBox(height: 14),
+                  buildWhiteBox(FactsCard(property: property, mainColor: brown)),
                 ],
               ),
             ),

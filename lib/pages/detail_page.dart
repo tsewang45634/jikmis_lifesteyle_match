@@ -3,6 +3,8 @@ import '../app_colors.dart';
 import '../match_score.dart';
 import '../my_data.dart';
 import '../property.dart';
+import '../widgets/facts_card.dart';
+import '../widgets/visit_card.dart';
 import 'booking_page.dart';
 import 'compare_page.dart';
 import 'my_bookings_page.dart';
@@ -18,13 +20,11 @@ class DetailPage extends StatefulWidget {
 }
 
 class _DetailPageState extends State<DetailPage> {
-  String visitDay = "16";
-
   // Open another page
   void openPage(Widget page) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => page),
+      MaterialPageRoute(maintainState: false, builder: (context) => page),
     );
   }
 
@@ -100,46 +100,6 @@ class _DetailPageState extends State<DetailPage> {
     );
   }
 
-  // One day in the "Visit This Home" card
-  Widget buildDay(String day, String letter) {
-    Color boxColor = Colors.white70;
-    Color textColor = navy;
-    if (visitDay == day) {
-      boxColor = green;
-      textColor = Colors.white;
-    }
-
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 3),
-        child: InkWell(
-          onTap: () {
-            setState(() {
-              visitDay = day;
-            });
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              color: boxColor,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white),
-            ),
-            child: Column(
-              children: [
-                Text(
-                  day,
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: textColor),
-                ),
-                Text(letter, style: TextStyle(fontSize: 11, color: textColor)),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   // One round photo in the "Nearby Places" card
   Widget buildPlace(String name, String distance, IconData icon) {
     return Expanded(
@@ -185,11 +145,11 @@ class _DetailPageState extends State<DetailPage> {
   @override
   Widget build(BuildContext context) {
     Property property = widget.property;
-    int monthlyTotal = property.rent + property.transportFare;
+    int fare = getFare(property, destination);
 
     String bookingText = "No booking for this home yet.";
-    if (bookedHome == property) {
-      bookingText = "Booked from $bookedMoveIn for $bookedStay.";
+    if (property.status == "Booked" || property.status == "Staying") {
+      bookingText = "Booked from ${property.moveIn} for ${property.stay}.";
     }
 
     return Scaffold(
@@ -396,37 +356,7 @@ class _DetailPageState extends State<DetailPage> {
                     ),
 
                     // Choose a day to visit
-                    buildCard(
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(child: buildHeading("Visit This Home")),
-                              Text(
-                                "$visitDay January",
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: green,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 14),
-                          Row(
-                            children: [
-                              buildDay("16", "S"),
-                              buildDay("17", "S"),
-                              buildDay("18", "M"),
-                              buildDay("19", "T"),
-                              buildDay("20", "W"),
-                              buildDay("21", "T"),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                    buildCard(VisitCard(property: property, mainColor: green)),
 
                     buildCard(
                       Column(
@@ -436,7 +366,7 @@ class _DetailPageState extends State<DetailPage> {
                           const SizedBox(height: 14),
                           Row(
                             children: [
-                              buildPlace("College", "${property.commuteMinutes} min", Icons.school),
+                              buildPlace("Bus stop", property.busStopDistance, Icons.directions_bus),
                               buildPlace("Gym", property.gymDistance, Icons.fitness_center),
                               buildPlace("Shops", "${property.shopsScore} / 100", Icons.storefront),
                             ],
@@ -450,12 +380,32 @@ class _DetailPageState extends State<DetailPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           buildHeading("Why This Score"),
-                          buildReason(property.goodPoint1, "Good", Icons.favorite_border),
-                          buildReason(property.goodPoint2, "Good", Icons.favorite_border),
-                          buildReason(property.badPoint, "Check", Icons.info_outline),
+                          buildReason(
+                            getCommuteText(property),
+                            getLabel(getCommuteScore(property)),
+                            Icons.schedule,
+                          ),
+                          buildReason(
+                            getBudgetText(property),
+                            getLabel(getBudgetScore(property)),
+                            Icons.wallet,
+                          ),
+                          buildReason(
+                            "Bus stop ${property.busStopDistance} away",
+                            getLabel(property.transportScore),
+                            Icons.directions_bus,
+                          ),
+                          buildReason(
+                            getParkingText(property),
+                            getParkingLabel(property),
+                            Icons.local_parking,
+                          ),
                         ],
                       ),
                     ),
+
+                    // Verified, estimated and unknown facts
+                    buildCard(FactsCard(property: property, mainColor: green)),
 
                     // Monthly cost and the green button
                     buildCard(
@@ -473,9 +423,9 @@ class _DetailPageState extends State<DetailPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    buildHeading("NPR $monthlyTotal / month"),
+                                    buildHeading("NPR ${getMonthlyTotal(property)} / month"),
                                     Text(
-                                      "Rent ${property.rent} + transport ${property.transportFare}",
+                                      "Rent ${property.rent} + travel $fare",
                                       style: const TextStyle(fontSize: 12, color: textGrey),
                                     ),
                                   ],

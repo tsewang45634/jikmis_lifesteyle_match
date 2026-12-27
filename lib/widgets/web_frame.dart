@@ -4,6 +4,7 @@ import '../pages/web_about_page.dart';
 import '../pages/web_contact_page.dart';
 import '../pages/web_home_page.dart';
 import '../pages/web_homes_page.dart';
+import '../pages/web_manage_page.dart';
 import '../pages/web_saved_page.dart';
 import '../pages/web_services_page.dart';
 
@@ -21,7 +22,7 @@ class WebFrame extends StatelessWidget {
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => page),
+      MaterialPageRoute(maintainState: false, builder: (context) => page),
     );
   }
 
@@ -264,6 +265,7 @@ class WebFrame extends StatelessWidget {
                                 buildSideIcon(context, "Homes", Icons.grid_view, WebHomesPage()),
                                 buildSideIcon(context, "Services", Icons.work_outline, WebServicesPage()),
                                 buildSideIcon(context, "Saved", Icons.favorite_border, WebSavedPage()),
+                                buildSideIcon(context, "Manage", Icons.admin_panel_settings_outlined, WebManagePage()),
                                 buildSideIcon(context, "Contact", Icons.chat_outlined, WebContactPage()),
                                 const SizedBox(height: 12),
                                 InkWell(

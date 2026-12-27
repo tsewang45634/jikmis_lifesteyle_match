@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../app_colors.dart';
+import '../booking_actions.dart';
 import '../match_score.dart';
 import '../my_data.dart';
 import '../property.dart';
@@ -18,20 +19,20 @@ class BookingPage extends StatefulWidget {
 
 class _BookingPageState extends State<BookingPage> {
   String moveIn = "1 Feb 2027";
-  String stay = "1 month";
+  String stay = getFirstStay();
   String people = "1 person";
   String parking = "No parking";
   String payment = "eSewa";
 
   // Save the booking and show it
   void confirmBooking() {
-    bookedHome = widget.property;
-    bookedMoveIn = moveIn;
-    bookedStay = stay;
+    setState(() {
+      bookHome(widget.property, moveIn, stay, people, payment);
+    });
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => MyBookingsPage()),
+      MaterialPageRoute(maintainState: false, builder: (context) => MyBookingsPage()),
     );
   }
 
@@ -87,7 +88,10 @@ class _BookingPageState extends State<BookingPage> {
 
   @override
   Widget build(BuildContext context) {
-    int total = widget.property.rent * getMonths(stay);
+    int stayPrice = getStayPrice(widget.property, stay);
+    int deposit = getDeposit(stay);
+    int total = stayPrice + deposit;
+    String problem = getBookingProblem(widget.property);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -133,10 +137,17 @@ class _BookingPageState extends State<BookingPage> {
                       isExpanded: true,
                       value: stay,
                       decoration: buildDecoration("Stay"),
-                      items: const [
-                        DropdownMenuItem(value: "1 month", child: Text("1 month")),
-                        DropdownMenuItem(value: "3 months", child: Text("3 months")),
-                        DropdownMenuItem(value: "6 months", child: Text("6 months")),
+                      items: [
+                        if (stayType == "Short stay")
+                          const DropdownMenuItem(value: "3 nights", child: Text("3 nights")),
+                        if (stayType == "Short stay")
+                          const DropdownMenuItem(value: "7 nights", child: Text("7 nights")),
+                        if (stayType == "Monthly rental")
+                          const DropdownMenuItem(value: "1 month", child: Text("1 month")),
+                        if (stayType == "Monthly rental")
+                          const DropdownMenuItem(value: "3 months", child: Text("3 months")),
+                        if (stayType == "Monthly rental")
+                          const DropdownMenuItem(value: "6 months", child: Text("6 months")),
                       ],
                       onChanged: (value) {
                         setState(() {
@@ -190,6 +201,15 @@ class _BookingPageState extends State<BookingPage> {
                 ],
               ),
 
+              if (parking != "No parking" && widget.property.parking != "Yes")
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(
+                    "${getParkingText(widget.property)} for this home. Ask before you book.",
+                    style: const TextStyle(fontSize: 13, color: totalPink),
+                  ),
+                ),
+
               const SizedBox(height: 30),
 
               const Text(
@@ -214,6 +234,11 @@ class _BookingPageState extends State<BookingPage> {
               ),
 
               const SizedBox(height: 12),
+
+              Text(
+                "Stay NPR $stayPrice + deposit NPR $deposit",
+                style: const TextStyle(fontSize: 13, color: navy),
+              ),
 
               const Text(
                 "Demo app: no real payment is taken.",
@@ -248,24 +273,27 @@ class _BookingPageState extends State<BookingPage> {
                   ],
                 ),
               ),
-              SizedBox(
-                width: 150,
-                height: 54,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: navy,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+              if (problem != "")
+                Text(problem, style: const TextStyle(fontSize: 14, color: totalPink)),
+              if (problem == "")
+                SizedBox(
+                  width: 150,
+                  height: 54,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: navy,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: confirmBooking,
+                    child: const Text(
+                      "Confirm",
+                      style: TextStyle(fontFamily: "Syne", fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                   ),
-                  onPressed: confirmBooking,
-                  child: const Text(
-                    "Confirm",
-                    style: TextStyle(fontFamily: "Syne", fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
                 ),
-              ),
             ],
           ),
         ),

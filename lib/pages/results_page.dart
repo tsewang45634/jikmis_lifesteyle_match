@@ -24,6 +24,30 @@ class _ResultsPageState extends State<ResultsPage> {
     return property.name.toLowerCase().contains(searchText.toLowerCase());
   }
 
+  // True if the home is found and fits the user's limits
+  bool isMatch(Property property) {
+    return isFound(property) && getHiddenReason(property) == "";
+  }
+
+  // One line for a home that is not in the matches
+  Widget buildHiddenHome(Property property) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          const Icon(Icons.info_outline, size: 16, color: textGrey),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              "${property.name}: ${getHiddenReason(property)}",
+              style: const TextStyle(fontSize: 13, color: textGrey),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   // One card for one home
   Widget buildPropertyCard(Property property) {
     IconData heartIcon = Icons.favorite_border;
@@ -35,7 +59,7 @@ class _ResultsPageState extends State<ResultsPage> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => DetailPage(property: property)),
+          MaterialPageRoute(maintainState: false, builder: (context) => DetailPage(property: property)),
         );
       },
       child: Container(
@@ -116,23 +140,23 @@ class _ResultsPageState extends State<ResultsPage> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          property.goodPoint1,
+                          getTopReason(property),
                           style: const TextStyle(fontSize: 12, color: textGrey),
                         ),
                       ],
                     ),
                   ),
                   Text(
-                    "NPR ${property.rent}",
+                    "NPR ${getPrice(property)}",
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: navy,
                     ),
                   ),
-                  const Text(
-                    " / month",
-                    style: TextStyle(fontSize: 12, color: textGrey),
+                  Text(
+                    getPriceUnit(property),
+                    style: const TextStyle(fontSize: 12, color: textGrey),
                   ),
                 ],
               ),
@@ -195,7 +219,7 @@ class _ResultsPageState extends State<ResultsPage> {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => ProfilePage()),
+                        MaterialPageRoute(maintainState: false, builder: (context) => ProfilePage()),
                       );
                     },
                   ),
@@ -205,15 +229,21 @@ class _ResultsPageState extends State<ResultsPage> {
               const SizedBox(height: 14),
 
               Text(
-                "$stayType · Budget NPR $budget",
+                "$stayType · NPR $budget to $maxBudget",
                 style: const TextStyle(fontSize: 13, color: textGrey),
               ),
 
               const SizedBox(height: 14),
 
-              if (isFound(patan)) buildPropertyCard(patan),
-              if (isFound(thamel)) buildPropertyCard(thamel),
-              if (isFound(boudha)) buildPropertyCard(boudha),
+              // The best match comes first
+              if (isMatch(getFirstHome())) buildPropertyCard(getFirstHome()),
+              if (isMatch(getMiddleHome())) buildPropertyCard(getMiddleHome()),
+              if (isMatch(getLastHome())) buildPropertyCard(getLastHome()),
+
+              // Homes that don't fit, with the reason
+              if (isFound(patan) && !isMatch(patan)) buildHiddenHome(patan),
+              if (isFound(thamel) && !isMatch(thamel)) buildHiddenHome(thamel),
+              if (isFound(boudha) && !isMatch(boudha)) buildHiddenHome(boudha),
 
               if (!isFound(patan) && !isFound(thamel) && !isFound(boudha))
                 const Padding(
@@ -236,11 +266,11 @@ class _ResultsPageState extends State<ResultsPage> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => ComparePage()),
+                      MaterialPageRoute(maintainState: false, builder: (context) => ComparePage()),
                     );
                   },
                   child: const Text(
-                    "Compare Boudha vs Patan",
+                    "Compare Homes",
                     style: TextStyle(fontFamily: "Syne", fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                 ),

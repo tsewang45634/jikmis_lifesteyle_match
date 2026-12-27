@@ -139,7 +139,7 @@ class StartPage extends StatelessWidget {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => HomePage()),
+                        MaterialPageRoute(maintainState: false, builder: (context) => HomePage()),
                       );
                     },
                     child: const Text(

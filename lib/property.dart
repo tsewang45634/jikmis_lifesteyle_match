@@ -5,19 +5,54 @@ class Property {
   final String photo1;
   final String photo2;
   final String photo3;
-  final int rent;
-  final int transportFare;
-  final int commuteMinutes;
+
+  // Price for one night. 0 means the home has no short stays.
+  final int nightPrice;
+
+  // Travel by bus to the two places the user can choose
+  final int collegeMinutes;
+  final int collegeFare;
+  final int jobMinutes;
+  final int jobFare;
+
   final int transportScore;
   final int gymScore;
   final int shopsScore;
   final String gymDistance;
-  final String goodPoint1;
-  final String goodPoint2;
-  final String badPoint;
+  final String busStopDistance;
 
-  // Not final, because the heart button changes it
+  // The values below are not final, because the app changes them
+
+  // Changed by the owner
+  int rent;
+  String visitStatus = ""; // "", Requested, Accepted or Declined
+  String visitDay = "";
+
+  // Changed by the admin. Parking is Yes, No or Unknown.
+  bool isVerified;
+  String parking;
+
+  // Available, Booked, Staying, Cleaning or Closed
+  String status = "Available";
+  bool hasProblem = false;
+
+  // The booking of this home
+  String moveIn = "";
+  String stay = "";
+  String people = "";
+  String payment = "";
+  int stayPrice = 0;
+  int deposit = 0;
+  bool isPaid = false;
+
+  // Money this home has earned
+  int income = 0;
+
+  // Changed by the user
   bool saved = false;
+  bool canReview = false;
+  int rating = 0; // 0 means no review yet
+  String travelTimeRight = "Not sure"; // Yes, No or Not sure
 
   Property({
     required this.name,
@@ -26,14 +61,17 @@ class Property {
     required this.photo2,
     required this.photo3,
     required this.rent,
-    required this.transportFare,
-    required this.commuteMinutes,
+    required this.nightPrice,
+    required this.collegeMinutes,
+    required this.collegeFare,
+    required this.jobMinutes,
+    required this.jobFare,
     required this.transportScore,
     required this.gymScore,
     required this.shopsScore,
     required this.gymDistance,
-    required this.goodPoint1,
-    required this.goodPoint2,
-    required this.badPoint,
+    required this.busStopDistance,
+    required this.isVerified,
+    required this.parking,
   });
 }

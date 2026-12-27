@@ -3,9 +3,9 @@ import '../app_colors.dart';
 import '../match_score.dart';
 import '../my_data.dart';
 import '../property.dart';
+import '../widgets/booking_panel.dart';
 import '../widgets/bottom_bar.dart';
 import '../widgets/page_title.dart';
-import '../widgets/small_home_card.dart';
 import 'detail_page.dart';
 
 class MyBookingsPage extends StatefulWidget {
@@ -34,7 +34,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => DetailPage(property: property)),
+          MaterialPageRoute(maintainState: false, builder: (context) => DetailPage(property: property)),
         );
       },
       child: Container(
@@ -68,7 +68,7 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
                     ),
                   ),
                   Text(
-                    "NPR ${property.rent} per month",
+                    getPriceText(property),
                     style: const TextStyle(fontSize: 12, color: textGrey),
                   ),
                   const SizedBox(height: 4),
@@ -115,27 +115,11 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const PageTitle(title: "Recent Booking"),
+              const PageTitle(title: "My Bookings"),
 
               const SizedBox(height: 16),
 
-              if (bookedHome == null)
-                const Text(
-                  "No booking yet. Open a home and tap Book Now.",
-                  style: TextStyle(fontSize: 13, color: textGrey),
-                ),
-
-              if (bookedHome != null)
-                SmallHomeCard(property: bookedHome!, label: "Booked"),
-
-              if (bookedHome != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Text(
-                    "Move in $bookedMoveIn, stay $bookedStay",
-                    style: const TextStyle(fontSize: 13, color: textGrey),
-                  ),
-                ),
+              const BookingPanel(darkColor: navy),
 
               const SizedBox(height: 28),
 

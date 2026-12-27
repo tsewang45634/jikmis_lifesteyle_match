@@ -32,7 +32,7 @@ class BottomBar extends StatelessWidget {
 
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => page),
+                MaterialPageRoute(maintainState: false, builder: (context) => page),
               );
             },
           ),

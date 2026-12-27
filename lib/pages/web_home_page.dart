@@ -50,7 +50,7 @@ class _WebHomePageState extends State<WebHomePage> {
   void openPage(Widget page) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => page),
+      MaterialPageRoute(maintainState: false, builder: (context) => page),
     );
   }
 
@@ -150,7 +150,7 @@ class _WebHomePageState extends State<WebHomePage> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  "${getMatchScore(home)}% match, NPR ${home.rent} per month",
+                  "${getMatchScore(home)}% match, ${getPriceText(home)}",
                   style: const TextStyle(fontSize: 11, color: webGrey),
                 ),
                 const SizedBox(height: 4),
@@ -351,7 +351,7 @@ class _WebHomePageState extends State<WebHomePage> {
                         buildNumber(Icons.place_outlined, "3", "City areas"),
                         Container(width: 1, height: 90, color: Colors.black12),
                         const SizedBox(width: 20),
-                        buildNumber(Icons.star_border, "5", "Match scores"),
+                        buildNumber(Icons.star_border, "7", "Match scores"),
                       ],
                     ),
                   ),

@@ -20,6 +20,9 @@ class _HomePageState extends State<HomePage> {
 
   // A home is shown if its score for the chosen category is 90 or more
   bool isShown(Property property) {
+    if (getHiddenReason(property) != "") {
+      return false;
+    }
     if (category == "Commute") {
       return getCommuteScore(property) >= 90;
     } else if (category == "Gym") {
@@ -80,7 +83,7 @@ class _HomePageState extends State<HomePage> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => DetailPage(property: property)),
+          MaterialPageRoute(maintainState: false, builder: (context) => DetailPage(property: property)),
         );
       },
       child: Container(
@@ -155,7 +158,7 @@ class _HomePageState extends State<HomePage> {
             ),
             const SizedBox(height: 4),
             Text(
-              "NPR ${property.rent} per month",
+              getPriceText(property),
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: navy),
             ),
           ],
@@ -207,7 +210,7 @@ class _HomePageState extends State<HomePage> {
                           onTap: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (context) => ProfilePage()),
+                              MaterialPageRoute(maintainState: false, builder: (context) => ProfilePage()),
                             );
                           },
                           child: const CircleAvatar(
@@ -241,7 +244,7 @@ class _HomePageState extends State<HomePage> {
                             onTap: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(builder: (context) => ResultsPage()),
+                                MaterialPageRoute(maintainState: false, builder: (context) => ResultsPage()),
                               );
                             },
                             child: Container(
@@ -278,7 +281,7 @@ class _HomePageState extends State<HomePage> {
                           onPressed: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (context) => ProfilePage()),
+                              MaterialPageRoute(maintainState: false, builder: (context) => ProfilePage()),
                             );
                           },
                         ),
@@ -344,7 +347,7 @@ class _HomePageState extends State<HomePage> {
                       onPressed: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => ResultsPage()),
+                          MaterialPageRoute(maintainState: false, builder: (context) => ResultsPage()),
                         );
                       },
                       child: const Text(
@@ -364,9 +367,15 @@ class _HomePageState extends State<HomePage> {
                 padding: const EdgeInsets.only(left: 20),
                 child: Row(
                   children: [
-                    if (isShown(patan)) buildHomeCard(patan),
-                    if (isShown(thamel)) buildHomeCard(thamel),
-                    if (isShown(boudha)) buildHomeCard(boudha),
+                    // The best match comes first
+                    if (isShown(getFirstHome())) buildHomeCard(getFirstHome()),
+                    if (isShown(getMiddleHome())) buildHomeCard(getMiddleHome()),
+                    if (isShown(getLastHome())) buildHomeCard(getLastHome()),
+                    if (!isShown(patan) && !isShown(thamel) && !isShown(boudha))
+                      const Text(
+                        "No free homes here. Try another category.",
+                        style: TextStyle(fontSize: 13, color: textGrey),
+                      ),
                   ],
                 ),
               ),

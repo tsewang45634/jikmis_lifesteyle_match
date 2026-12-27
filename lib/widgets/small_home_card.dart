@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../app_colors.dart';
+import '../match_score.dart';
 import '../property.dart';
 
 // White card: small photo, name, area, rent and a dark label
@@ -54,7 +55,7 @@ class SmallHomeCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        "NPR ${property.rent}",
+                        "NPR ${getPrice(property)}${getPriceUnit(property)}",
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
